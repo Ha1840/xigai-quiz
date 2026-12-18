@@ -38,6 +38,10 @@
   --glass-strong:rgba(255,255,255,.88);
   --glass-line:rgba(255,255,255,.9);
   --glass-blur:saturate(180%) blur(22px);
+  --fs:1;
+  --star-on:#e6a817;
+  --star-off:#b7bfd0;
+  color-scheme:light;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -49,7 +53,9 @@ body{
     linear-gradient(180deg,#f2f5fd 0%,#eef2fb 45%,#f5f7fd 100%);
   background-attachment:fixed;
   color:var(--ink);
-  font:15px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+  font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+  font-size:calc(15px * var(--fs));
+  line-height:1.65;
   padding-bottom:48px;
   min-height:100vh;
 }
@@ -86,16 +92,16 @@ header{
 .logo{
   width:34px;height:34px;border-radius:11px;flex:0 0 auto;
   background:linear-gradient(135deg,#4b5cf0,#7c4bf0);
-  color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;
+  color:#fff;display:grid;place-items:center;font-weight:700;font-size:calc(15px * var(--fs));
 }
-.hd-name{font-weight:700;font-size:15.5px;line-height:1.25}
-.hd-sub{font-size:11.5px;color:var(--ink-3);line-height:1.3}
-.hd-stat{margin-left:auto;font-size:11.5px;color:var(--ink-3);text-align:right;line-height:1.35}
+.hd-name{font-weight:700;font-size:calc(15.5px * var(--fs));line-height:1.25}
+.hd-sub{font-size:calc(11.5px * var(--fs));color:var(--ink-3);line-height:1.3}
+.hd-stat{margin-left:auto;font-size:calc(11.5px * var(--fs));color:var(--ink-3);text-align:right;line-height:1.35}
 .hd-stat b{color:var(--brand);font-weight:600}
 
 .tabs{display:flex;gap:6px;margin-top:9px;background:rgba(255,255,255,.42);padding:4px;border-radius:13px;border:1px solid rgba(255,255,255,.6)}
 .tabs button{
-  flex:1;padding:7px 4px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--ink-2);
+  flex:1;padding:7px 4px;border-radius:10px;font-size:calc(13.5px * var(--fs));font-weight:600;color:var(--ink-2);
   transition:background .18s,color .18s,transform .12s,box-shadow .18s;
 }
 .tabs button:active{transform:scale(.97)}
@@ -105,18 +111,18 @@ header{
 .storbar{
   margin:9px 0 0;padding:7px 8px 7px 11px;border-radius:10px;
   background:#fff8e8;border:1px solid #f0d9a8;color:#8a5a10;
-  font-size:12.5px;line-height:1.5;
+  font-size:calc(12.5px * var(--fs));line-height:1.5;
   display:flex;align-items:center;gap:8px;
 }
 .storbar b{color:#7a4d08}
 .storbar .sb-txt{flex:1;min-width:0}
-.storbar .sb-sub{font-size:11.5px;color:#a17a35}
+.storbar .sb-sub{font-size:calc(11.5px * var(--fs));color:#a17a35}
 .storbar .sb-open{
   flex:0 0 auto;padding:7px 11px;border-radius:9px;background:#b7791f;color:#fff;
-  font-size:12.5px;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px rgba(183,121,31,.25);
+  font-size:calc(12.5px * var(--fs));font-weight:700;white-space:nowrap;box-shadow:0 2px 6px rgba(183,121,31,.25);
 }
 .storbar .sb-open:active{transform:scale(.97)}
-.storbar .sb-x{flex:0 0 auto;width:28px;height:28px;border-radius:8px;color:#a97a2a;font-size:18px;line-height:1}
+.storbar .sb-x{flex:0 0 auto;width:28px;height:28px;border-radius:8px;color:#a97a2a;font-size:calc(18px * var(--fs));line-height:1}
 .storbar .sb-x:hover{background:rgba(183,121,31,.12)}
 /* 分享页右下角有 Loomy 徽章：给底部操作区留出安全区，避免按钮被盖住 */
 body.embed .qcard .actions{padding-right:150px}
@@ -138,7 +144,7 @@ body.embed .qfoot{padding-right:158px}
 }
 #results .card:hover{box-shadow:0 1px 0 rgba(255,255,255,.8) inset, 0 8px 26px rgba(30,41,80,.10)}
 .badge{
-  display:inline-block;font-size:11px;line-height:1.5;padding:1px 8px;border-radius:999px;
+  display:inline-block;font-size:calc(11px * var(--fs));line-height:1.5;padding:1px 8px;border-radius:999px;
   font-weight:600;letter-spacing:.2px;white-space:nowrap;
 }
 .b-ch{background:#eef2fb;color:#4a5878}
@@ -148,11 +154,11 @@ body.embed .qfoot{padding-right:158px}
 .b-short{background:#fff3e6;color:#a8620f}
 .b-essay{background:#fdeef3;color:#a8395f}
 .b-material{background:#eaf7ef;color:#1c7a4b}
-.num{font-size:11.5px;color:var(--ink-3)}
+.num{font-size:calc(11.5px * var(--fs));color:var(--ink-3)}
 .meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .meta .sp{flex:1}
 
-.stem{font-size:15.5px;line-height:1.7;margin:9px 0 0;font-weight:500;white-space:pre-wrap;word-break:break-word}
+.stem{font-size:calc(15.5px * var(--fs));line-height:1.7;margin:9px 0 0;font-weight:500;white-space:pre-wrap;word-break:break-word}
 .stem .qno{color:var(--ink-3);font-weight:600;margin-right:2px}
 mark{background:#fff2b8;color:inherit;padding:0 1px;border-radius:3px}
 
@@ -160,12 +166,12 @@ mark{background:#fff2b8;color:inherit;padding:0 1px;border-radius:3px}
 .opts li{
   display:flex;gap:9px;align-items:flex-start;
   border:1.5px solid rgba(228,232,240,.95);border-radius:12px;padding:11px 12px;
-  font-size:14.5px;line-height:1.6;background:rgba(255,255,255,.78);transition:border-color .16s,background .16s,transform .12s;
+  font-size:calc(14.5px * var(--fs));line-height:1.6;background:rgba(255,255,255,.78);transition:border-color .16s,background .16s,transform .12s;
 }
 .opts li.clickable:active{transform:scale(.995)}
 .opts li .k{
   flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:#f0f3fa;color:var(--ink-2);
-  display:grid;place-items:center;font-size:12.5px;font-weight:700;margin-top:1px;
+  display:grid;place-items:center;font-size:calc(12.5px * var(--fs));font-weight:700;margin-top:1px;
 }
 .opts li .t{flex:1;min-width:0;word-break:break-word}
 .opts li.ok{border-color:#9fd8bd;background:var(--ok-soft)}
@@ -183,23 +189,23 @@ mark{background:#fff2b8;color:inherit;padding:0 1px;border-radius:3px}
   margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);
 }
 .anspill{
-  flex:0 0 auto;font-weight:700;font-size:13.5px;padding:3px 11px;border-radius:9px;
+  flex:0 0 auto;font-weight:700;font-size:calc(13.5px * var(--fs));padding:3px 11px;border-radius:9px;
   background:var(--ok-soft);color:var(--ok);border:1px solid #bfe6d2;letter-spacing:1px;
 }
 .anspill.bad{background:var(--bad-soft);color:var(--bad);border-color:#f2c4c4}
-.explain{flex:1;min-width:220px;font-size:13.5px;color:var(--ink-2);line-height:1.75;white-space:pre-wrap;word-break:break-word}
+.explain{flex:1;min-width:220px;font-size:calc(13.5px * var(--fs));color:var(--ink-2);line-height:1.75;white-space:pre-wrap;word-break:break-word}
 .explain b{color:var(--ink)}
 
 details.material{
   margin-top:9px;border:1px solid var(--line);border-radius:11px;background:#fafbfe;padding:0 12px;
 }
 details.material>summary{
-  cursor:pointer;font-size:12.5px;color:var(--ink-3);font-weight:600;padding:8px 0;list-style:none;
+  cursor:pointer;font-size:calc(12.5px * var(--fs));color:var(--ink-3);font-weight:600;padding:8px 0;list-style:none;
 }
 details.material>summary::-webkit-details-marker{display:none}
 details.material>summary::before{content:"▸ ";color:var(--ink-3)}
 details.material[open]>summary::before{content:"▾ "}
-details.material .mbody{font-size:13.5px;color:var(--ink-2);line-height:1.8;padding:0 0 11px;white-space:pre-wrap;word-break:break-word}
+details.material .mbody{font-size:calc(13.5px * var(--fs));color:var(--ink-2);line-height:1.8;padding:0 0 11px;white-space:pre-wrap;word-break:break-word}
 
 /* ---------- 搜索 ---------- */
 .searchbar{
@@ -213,38 +219,38 @@ details.material .mbody{font-size:13.5px;color:var(--ink-2);line-height:1.8;padd
 .searchbar:focus-within{border-color:#aeb9f7;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 0 0 4px rgba(75,92,240,.10),0 6px 22px rgba(30,41,80,.08)}
 .searchbar svg{flex:0 0 auto;color:var(--ink-3)}
 .searchbar input{
-  flex:1;border:0;outline:0;background:none;font:inherit;font-size:16px;color:var(--ink);min-width:0;
+  flex:1;border:0;outline:0;background:none;font:inherit;font-size:calc(16px * var(--fs));color:var(--ink);min-width:0;
 }
 .searchbar input::placeholder{color:#aab2c3}
 /* 原生 type=search 自带的 × 会跟自定义「清除」重复，隐藏掉 */
 .searchbar input::-webkit-search-cancel-button,.searchbar input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
-.clr{font-size:12.5px;color:var(--ink-3);padding:6px 9px;border-radius:8px;min-height:34px}
+.clr{font-size:calc(12.5px * var(--fs));color:var(--ink-3);padding:6px 9px;border-radius:8px;min-height:34px}
 .clr:hover{background:rgba(240,243,250,.9)}
 
 .filter{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
 .filter::-webkit-scrollbar{display:none}
 .chip{
-  flex:0 0 auto;font-size:12.5px;padding:7px 13px;border-radius:999px;border:1.5px solid rgba(228,232,240,.9);
+  flex:0 0 auto;font-size:calc(12.5px * var(--fs));padding:7px 13px;border-radius:999px;border:1.5px solid rgba(228,232,240,.9);
   background:rgba(255,255,255,.82);color:var(--ink-2);font-weight:600;white-space:nowrap;
   transition:transform .12s, background .18s, border-color .18s, color .18s;
 }
 .chip:active{transform:scale(.96)}
 .chip.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 12px rgba(75,92,240,.28)}
-.result-hint{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-3);margin:4px 2px 10px}
+.result-hint{display:flex;align-items:center;gap:8px;font-size:calc(12.5px * var(--fs));color:var(--ink-3);margin:4px 2px 10px}
 .result-hint b{color:var(--brand)}
-.hitlbl{font-size:10.5px;color:#5b66c4;background:#eef0ff;border:1px solid #dde2fd;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.hitlbl{font-size:calc(10.5px * var(--fs));color:#5b66c4;background:#eef0ff;border:1px solid #dde2fd;border-radius:6px;padding:1px 6px;white-space:nowrap}
 .ansfold .full{display:none}
 .ansfold.open .full{display:inline}
 .ansfold.open .cut{display:none}
-.morelnk{display:inline-flex;align-items:center;min-height:40px;padding:2px 2px;margin-top:2px;font-size:13px;color:var(--brand);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.btnload{display:block;width:100%;margin:6px 0 18px;padding:13px;border-radius:13px;font-size:14px;font-weight:700;color:var(--ink-2);background:rgba(255,255,255,.72);border:1.5px dashed #cfd6ea}
+.morelnk{display:inline-flex;align-items:center;min-height:40px;padding:2px 2px;margin-top:2px;font-size:calc(13px * var(--fs));color:var(--brand);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.btnload{display:block;width:100%;margin:6px 0 18px;padding:13px;border-radius:13px;font-size:calc(14px * var(--fs));font-weight:700;color:var(--ink-2);background:rgba(255,255,255,.72);border:1.5px dashed #cfd6ea}
 .btnload:active{transform:scale(.99)}
-.resume{display:flex;align-items:center;gap:9px;background:#eef0ff;border:1px solid #d5dafd;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13px;color:#3d4ab8}
-.resume b{font-size:13px}
+.resume{display:flex;align-items:center;gap:9px;background:#eef0ff;border:1px solid #d5dafd;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:calc(13px * var(--fs));color:#3d4ab8}
+.resume b{font-size:calc(13px * var(--fs))}
 .resume .sp{flex:1}
-.empty{text-align:center;color:var(--ink-3);padding:44px 10px;font-size:14px}
-.empty .big{font-size:34px;display:block;margin-bottom:8px;opacity:.5}
-.empty-cond{margin-top:8px;font-size:12.5px;color:var(--ink-2);word-break:break-all}
+.empty{text-align:center;color:var(--ink-3);padding:44px 10px;font-size:calc(14px * var(--fs))}
+.empty .big{font-size:calc(34px * var(--fs));display:block;margin-bottom:8px;opacity:.5}
+.empty-cond{margin-top:8px;font-size:calc(12.5px * var(--fs));color:var(--ink-2);word-break:break-all}
 
 /* ---------- 刷题设置 ---------- */
 .panel{
@@ -254,20 +260,20 @@ details.material .mbody{font-size:13.5px;color:var(--ink-2);line-height:1.8;padd
   padding:16px;
 }
 .field{margin-bottom:15px}
-.field>label{display:block;font-size:12.5px;color:var(--ink-3);font-weight:600;margin-bottom:7px;letter-spacing:.3px}
+.field>label{display:block;font-size:calc(12.5px * var(--fs));color:var(--ink-3);font-weight:600;margin-bottom:7px;letter-spacing:.3px}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{
-  font-size:13px;font-weight:600;padding:8px 13px;border-radius:10px;border:1.5px solid rgba(228,232,240,.9);
+  font-size:calc(13px * var(--fs));font-weight:600;padding:8px 13px;border-radius:10px;border:1.5px solid rgba(228,232,240,.9);
   background:rgba(255,255,255,.8);color:var(--ink-2);
   transition:transform .12s,background .18s,border-color .18s,color .18s;
 }
 .seg button:active{transform:scale(.96)}
 .seg button.on{background:var(--brand-soft);border-color:#bfc8f7;color:var(--brand);box-shadow:0 2px 8px rgba(75,92,240,.12)}
-.seg.sm button{font-size:12.5px;padding:7px 11px}
+.seg.sm button{font-size:calc(12.5px * var(--fs));padding:7px 11px}
 .startbar{display:flex;align-items:center;gap:12px;margin-top:4px}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  padding:12px 20px;border-radius:12px;font-size:14.5px;font-weight:700;
+  padding:12px 20px;border-radius:12px;font-size:calc(14.5px * var(--fs));font-weight:700;
   background:linear-gradient(180deg,#5a69f5,#4b5cf0);color:#fff;
   box-shadow:0 6px 16px rgba(75,92,240,.28),0 1px 0 rgba(255,255,255,.35) inset;
   transition:transform .12s,box-shadow .18s,filter .18s;
@@ -278,20 +284,20 @@ details.material .mbody{font-size:13.5px;color:var(--ink-2);line-height:1.8;padd
 .btn.soft{background:var(--brand-soft);color:var(--brand);box-shadow:none}
 .btn.danger{background:#fff;color:var(--bad);border:1.5px solid #f0c9c9;box-shadow:none}
 .btn[disabled]{opacity:.45;pointer-events:none}
-.btn.sm{padding:8px 13px;font-size:13px;border-radius:10px}
-.hint{font-size:12.5px;color:var(--ink-3)}
+.btn.sm{padding:8px 13px;font-size:calc(13px * var(--fs));border-radius:10px}
+.hint{font-size:calc(12.5px * var(--fs));color:var(--ink-3)}
 .hint b{color:var(--brand)}
 
 /* ---------- 刷题进行 ---------- */
 .qhead{display:flex;align-items:center;gap:10px;margin-bottom:11px}
 .progress{flex:1;height:7px;border-radius:99px;background:#e7ebf5;overflow:hidden}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,#4b5cf0,#7c4bf0);width:0;transition:width .25s}
-.qcount{font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;font-weight:600}
-.qcard .stem{font-size:16px}
+.qcount{font-size:calc(12.5px * var(--fs));color:var(--ink-3);font-variant-numeric:tabular-nums;font-weight:600}
+.qcard .stem{font-size:calc(16px * var(--fs))}
 .judge-btns{display:flex;gap:10px;margin-top:12px}
 .judge-btns button{
   flex:1;padding:15px;border-radius:13px;border:1.5px solid rgba(228,232,240,.95);background:rgba(255,255,255,.8);
-  font-size:16px;font-weight:700;color:var(--ink-2);transition:transform .12s,border-color .16s,background .16s;
+  font-size:calc(16px * var(--fs));font-weight:700;color:var(--ink-2);transition:transform .12s,border-color .16s,background .16s;
 }
 .judge-btns button:active{transform:scale(.98)}
 .judge-btns button:hover{border-color:#bcc5f2}
@@ -299,26 +305,26 @@ details.material .mbody{font-size:13.5px;color:var(--ink-2);line-height:1.8;padd
 .judge-btns button.bad{background:var(--bad-soft);border-color:#f0b8b8;color:var(--bad)}
 
 .verdict{
-  display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;
+  display:flex;align-items:center;gap:8px;font-weight:700;font-size:calc(14px * var(--fs));
   padding:9px 12px;border-radius:11px;margin-top:12px;
 }
 .verdict.ok{background:var(--ok-soft);color:var(--ok)}
 .verdict.bad{background:var(--bad-soft);color:var(--bad)}
-.verdict .ico{font-size:16px}
+.verdict .ico{font-size:calc(16px * var(--fs))}
 
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px;align-items:center}
 .actions .sp{flex:1}
 .selftest{display:flex;gap:9px;margin-top:12px}
-.selftest button{flex:1;padding:13px;border-radius:12px;font-weight:700;font-size:14px;border:1.5px solid rgba(228,232,240,.95);background:rgba(255,255,255,.82);transition:transform .12s}
+.selftest button{flex:1;padding:13px;border-radius:12px;font-weight:700;font-size:calc(14px * var(--fs));border:1.5px solid rgba(228,232,240,.95);background:rgba(255,255,255,.82);transition:transform .12s}
 .selftest button:active{transform:scale(.98)}
 .selftest button.yes{background:var(--ok-soft);border-color:#9fd8bd;color:var(--ok)}
 .selftest button.no{background:#fffaf0;border-color:#f3d8ae;color:var(--warn)}
 
 .answerbox{
   margin-top:12px;padding:13px;border-radius:13px;background:rgba(247,249,253,.9);border:1px dashed #d5dbec;
-  font-size:14px;line-height:1.85;color:var(--ink);white-space:pre-wrap;word-break:break-word;
+  font-size:calc(14px * var(--fs));line-height:1.85;color:var(--ink);white-space:pre-wrap;word-break:break-word;
 }
-.answerbox .lbl{display:block;font-size:11.5px;color:var(--ink-3);font-weight:700;letter-spacing:.5px;margin-bottom:5px}
+.answerbox .lbl{display:block;font-size:calc(11.5px * var(--fs));color:var(--ink-3);font-weight:700;letter-spacing:.5px;margin-bottom:5px}
 
 .summary{text-align:center;padding:26px 16px}
 .summary .ring{
@@ -327,49 +333,49 @@ details.material .mbody{font-size:13.5px;color:var(--ink-2);line-height:1.8;padd
 }
 .summary .ring span{
   width:86px;height:86px;border-radius:50%;background:#fff;display:grid;place-items:center;
-  font-size:22px;font-weight:800;color:var(--brand);
+  font-size:calc(22px * var(--fs));font-weight:800;color:var(--brand);
 }
-.summary h2{font-size:17px;margin-bottom:4px}
-.summary p{font-size:13.5px;color:var(--ink-2)}
+.summary h2{font-size:calc(17px * var(--fs));margin-bottom:4px}
+.summary p{font-size:calc(13.5px * var(--fs));color:var(--ink-2)}
 .summary .btns{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 
 /* ---------- 本子 ---------- */
 .booktabs{display:flex;gap:6px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.65);padding:4px;border-radius:13px;margin-bottom:12px}
-.booktabs button{flex:1;padding:8px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--ink-2);transition:background .18s,color .18s,box-shadow .18s,transform .12s}
+.booktabs button{flex:1;padding:8px;border-radius:10px;font-size:calc(13.5px * var(--fs));font-weight:600;color:var(--ink-2);transition:background .18s,color .18s,box-shadow .18s,transform .12s}
 .booktabs button:active{transform:scale(.98)}
 .booktabs button.on{background:rgba(255,255,255,.95);color:var(--brand);box-shadow:0 2px 8px rgba(75,92,240,.14)}
 .book-item{background:rgba(255,255,255,.82);border:1px solid var(--glass-line)}
 .book-item{padding:12px 14px}
-.book-item .stem{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:7px 0 0}
+.book-item .stem{font-size:calc(14px * var(--fs));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:7px 0 0}
 .book-item.open .stem{-webkit-line-clamp:unset;display:block}
-.book-item .ansline{font-size:12.5px;color:var(--ink-3);margin-top:6px}
+.book-item .ansline{font-size:calc(12.5px * var(--fs));color:var(--ink-3);margin-top:6px}
 .book-item .ansline b{color:var(--ok);font-weight:700}
-.book-item .ansfull{display:none;margin-top:6px;font-size:13px;color:var(--ink-2);line-height:1.8;white-space:pre-wrap;word-break:break-word;border-top:1px dashed var(--line);padding-top:8px}
-.book-item .ansfull .lbl{display:inline-block;font-size:11.5px;font-weight:700;color:var(--ok);background:var(--ok-soft);border-radius:7px;padding:1px 8px;margin-bottom:5px;letter-spacing:.5px}
+.book-item .ansfull{display:none;margin-top:6px;font-size:calc(13px * var(--fs));color:var(--ink-2);line-height:1.8;white-space:pre-wrap;word-break:break-word;border-top:1px dashed var(--line);padding-top:8px}
+.book-item .ansfull .lbl{display:inline-block;font-size:calc(11.5px * var(--fs));font-weight:700;color:var(--ok);background:var(--ok-soft);border-radius:7px;padding:1px 8px;margin-bottom:5px;letter-spacing:.5px}
 .book-item.open .ansfull{display:block}
 .book-item.open .ansline{display:none}
 .judge-btns button[disabled]{cursor:default;opacity:1}
 .book-item .bookacts{display:flex;gap:7px;margin-top:9px}
-.wrongn{font-size:11.5px;color:var(--bad);background:var(--bad-soft);padding:1px 7px;border-radius:999px;font-weight:700}
+.wrongn{font-size:calc(11.5px * var(--fs));color:var(--bad);background:var(--bad-soft);padding:1px 7px;border-radius:999px;font-weight:700}
 
 .toolrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 
 /* ---------- 统计面板（我的本子页顶部） ---------- */
 .statcard{padding:14px 16px}
 .statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
-.stat b{display:block;font-size:20px;color:var(--brand);font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums}
-.stat span{font-size:11.5px;color:var(--ink-3)}
+.stat b{display:block;font-size:calc(20px * var(--fs));color:var(--brand);font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums}
+.stat span{font-size:calc(11.5px * var(--fs));color:var(--ink-3)}
 .chbox{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
-.chbox>summary{cursor:pointer;font-size:12.5px;color:var(--ink-3);font-weight:600;list-style:none;padding:4px 0}
+.chbox>summary{cursor:pointer;font-size:calc(12.5px * var(--fs));color:var(--ink-3);font-weight:600;list-style:none;padding:4px 0}
 .chbox>summary::-webkit-details-marker{display:none}
 .chbox>summary::before{content:"▸ ";color:var(--ink-3)}
 .chbox[open]>summary::before{content:"▾ "}
 .chlist{margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:7px 20px}
-.chrow{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2)}
+.chrow{display:flex;align-items:center;gap:8px;font-size:calc(12.5px * var(--fs));color:var(--ink-2)}
 .chname{flex:0 0 42px;font-weight:600}
 .chbar{flex:1;height:6px;border-radius:99px;background:#e7ebf5;overflow:hidden}
 .chbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#4b5cf0,#7c4bf0)}
-.chnum{flex:0 0 auto;color:var(--ink-3);font-size:11.5px;min-width:66px;text-align:right;font-variant-numeric:tabular-nums}
+.chnum{flex:0 0 auto;color:var(--ink-3);font-size:calc(11.5px * var(--fs));min-width:66px;text-align:right;font-variant-numeric:tabular-nums}
 .statfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
 @media (max-width:480px){
   .statgrid{grid-template-columns:repeat(2,1fr);gap:10px 8px}
@@ -393,11 +399,11 @@ details.material .mbody{font-size:13.5px;color:var(--ink-2);line-height:1.8;padd
   animation:modalIn .24s cubic-bezier(.22,.68,.35,1) both;
 }
 @keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
-.modal .ico{font-size:30px;line-height:1;margin-bottom:8px}
-.modal h3{font-size:16px;margin-bottom:6px}
-.modal p{font-size:13px;color:var(--ink-2);line-height:1.65;white-space:pre-wrap}
+.modal .ico{font-size:calc(30px * var(--fs));line-height:1;margin-bottom:8px}
+.modal h3{font-size:calc(16px * var(--fs));margin-bottom:6px}
+.modal p{font-size:calc(13px * var(--fs));color:var(--ink-2);line-height:1.65;white-space:pre-wrap}
 .modal .mbtns{display:flex;gap:9px;margin-top:16px}
-.modal .mbtns button{flex:1;padding:12px;border-radius:12px;font-size:14.5px;font-weight:700;transition:transform .12s}
+.modal .mbtns button{flex:1;padding:12px;border-radius:12px;font-size:calc(14.5px * var(--fs));font-weight:700;transition:transform .12s}
 .modal .mbtns button:active{transform:scale(.97)}
 .modal .mbtns .cancel{background:rgba(240,243,250,.95);color:var(--ink-2)}
 .modal .mbtns .okbtn{background:linear-gradient(180deg,#5a69f5,#4b5cf0);color:#fff;box-shadow:0 5px 14px rgba(75,92,240,.3)}
@@ -408,14 +414,14 @@ details.material .mbody{font-size:13.5px;color:var(--ink-2);line-height:1.8;padd
 .modal.wide h3,.modal.wide p{text-align:center}
 .modal .bktext{
   width:100%;height:160px;margin-top:4px;border:1px solid var(--line);border-radius:12px;
-  padding:9px 10px;font:12px/1.55 ui-monospace,Consolas,Menlo,monospace;color:var(--ink-2);
+  padding:9px 10px;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:calc(12px * var(--fs));line-height:1.55;color:var(--ink-2);
   background:#f8f9fd;resize:none;outline:none;word-break:break-all;
 }
 .modal .bktext:focus{border-color:#aeb9f7}
 /* 轻提示 */
 .toast{
   position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
-  z-index:1100;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:600;
+  z-index:1100;padding:10px 18px;border-radius:999px;font-size:calc(13.5px * var(--fs));font-weight:600;
   background:rgba(29,36,51,.92);color:#fff;box-shadow:0 10px 28px rgba(24,32,52,.3);
   opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:88vw;text-align:center;
 }
@@ -424,15 +430,15 @@ details.material .mbody{font-size:13.5px;color:var(--ink-2);line-height:1.8;padd
 /* ---------- 手机端：刷题底部固定操作条 ---------- */
 .qfoot{display:none}
 
-footer{max-width:880px;margin:22px auto 0;padding:0 16px;font-size:11.5px;color:#a6aebd;text-align:center;line-height:1.9}
+footer{max-width:880px;margin:22px auto 0;padding:0 16px;font-size:calc(11.5px * var(--fs));color:#a6aebd;text-align:center;line-height:1.9}
 @media (max-width:520px){
-  body{font-size:14.5px;padding-bottom:24px}
+  body{font-size:calc(14.5px * var(--fs));padding-bottom:24px}
   .wrap{padding:0 11px}
-  .stem{font-size:15px}
+  .stem{font-size:calc(15px * var(--fs))}
   .card{padding:13px}
   .explain{min-width:0}
   .hd-stat{display:none}
-  .explain{font-size:13px}
+  .explain{font-size:calc(13px * var(--fs))}
   /* 刷题时把“下一题”固定到屏底，不用滑到底 */
   .qcard{padding-bottom:8px}
   .qcard .actions{display:none}
@@ -445,7 +451,7 @@ footer{max-width:880px;margin:22px auto 0;padding:0 16px;font-size:11.5px;color:
     box-shadow:0 -6px 24px rgba(30,41,80,.10);
   }
   .kbdhint{display:none}
-  .qfoot .kbd{display:inline;font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .qfoot .kbd{display:inline;font-size:calc(12.5px * var(--fs));color:var(--ink-3);font-variant-numeric:tabular-nums}
   .qfoot .btn{flex:1;padding:14px}
   .qfoot .btn[disabled]{background:#eceff7;color:#a7b0c6;box-shadow:none}
   body.hasqfoot{padding-bottom:92px}
@@ -453,7 +459,174 @@ footer{max-width:880px;margin:22px auto 0;padding:0 16px;font-size:11.5px;color:
 @media (max-width:520px) and (prefers-reduced-motion:reduce){
   .qfoot{background:#fff}
 }
+
+/* ========== 顶栏工具按钮（深色 / 外观字号 / 打印） ========== */
+.hd-top>div:nth-child(2){min-width:0;flex:1}
+.hd-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd-tools{display:flex;align-items:center;gap:5px;flex:0 0 auto;margin-left:6px}
+.tbtn{
+  height:32px;min-width:32px;padding:0 8px;border-radius:10px;flex:0 0 auto;
+  display:inline-flex;align-items:center;justify-content:center;line-height:1;
+  font-size:13px;font-weight:700;color:var(--ink-2);
+  background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);
+  transition:transform .12s,background .18s;
+}
+.tbtn:hover{background:rgba(255,255,255,.88)}
+.tbtn:active{transform:scale(.95)}
+.copybtn{color:var(--ink-2);font-weight:600}
+.qacts{display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap}
+@media (max-width:520px){
+  .hd-tools{margin-left:auto}
+  .hd-name{font-size:calc(15px * var(--fs))}
+  .tbtn{height:31px;min-width:31px;padding:0 6px;font-size:12.5px}
+}
+
+/* ========== 弹层里的选项组（外观 / 打印） ========== */
+.modal .sheetbody{margin-top:12px}
+.modal .sheetbody .field{margin-bottom:11px}
+.modal .sheetbody .field:last-child{margin-bottom:0}
+.modal .sheetfoot{display:flex;gap:9px;margin-top:14px}
+.modal .sheetfoot .btn{flex:1;justify-content:center;padding:12px 14px}
+
+/* ========== 深色模式 ========== */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0e1322;
+  --card:#151b2e;
+  --ink:#e8ecf7;
+  --ink-2:#aab4c9;
+  --ink-3:#7f8aa2;
+  --line:#2a3350;
+  --brand:#93a0ff;
+  --brand-soft:rgba(110,124,255,.18);
+  --ok:#55d6a6;
+  --ok-soft:rgba(40,160,120,.18);
+  --bad:#ff8a8a;
+  --bad-soft:rgba(214,69,69,.20);
+  --warn:#e7b464;
+  --star-off:#5f6b88;
+  --glass:rgba(16,21,37,.80);
+  --glass-strong:rgba(22,28,48,.88);
+  --glass-line:rgba(255,255,255,.09);
+  --glass-blur:saturate(160%) blur(22px);
+  --shadow:0 1px 2px rgba(0,0,0,.30),0 6px 18px rgba(0,0,0,.35);
+}
+html[data-theme="dark"] body{
+  background:
+    radial-gradient(1100px 620px at 8% -8%, #1b2552 0%, rgba(27,37,82,0) 62%),
+    radial-gradient(900px 560px at 96% 4%, #361b3f 0%, rgba(54,27,63,0) 58%),
+    radial-gradient(1000px 700px at 50% 106%, #0f312c 0%, rgba(15,49,44,0) 60%),
+    linear-gradient(180deg,#0c1120 0%,#0e1322 45%,#0b0f1c 100%);
+}
+html[data-theme="dark"] body::before{background:radial-gradient(circle,rgba(96,116,255,.18),rgba(96,116,255,0) 70%)}
+html[data-theme="dark"] body::after{background:radial-gradient(circle,rgba(255,120,190,.10),rgba(255,120,190,0) 70%)}
+html[data-theme="dark"] header{box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 6px 24px rgba(0,0,0,.35)}
+html[data-theme="dark"] .tabs{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
+html[data-theme="dark"] .tabs button.on{background:rgba(120,134,255,.22);color:#cdd4ff;box-shadow:none}
+html[data-theme="dark"] .tbtn{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] .tbtn:hover{background:rgba(255,255,255,.14)}
+html[data-theme="dark"] .card{box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 8px 26px rgba(0,0,0,.32)}
+html[data-theme="dark"] #results .card{background:rgba(22,28,48,.82);box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 4px 16px rgba(0,0,0,.25)}
+html[data-theme="dark"] #results .card:hover{box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 8px 26px rgba(0,0,0,.40)}
+html[data-theme="dark"] .b-ch{background:rgba(120,140,200,.16);color:#b3c0dd}
+html[data-theme="dark"] .b-single{background:rgba(100,115,255,.20);color:#bcc5ff}
+html[data-theme="dark"] .b-multi{background:rgba(160,110,255,.20);color:#d2b9ff}
+html[data-theme="dark"] .b-judge{background:rgba(60,150,220,.18);color:#9bd0f6}
+html[data-theme="dark"] .b-short{background:rgba(220,150,60,.20);color:#f2c88d}
+html[data-theme="dark"] .b-essay{background:rgba(220,90,140,.20);color:#f7acc8}
+html[data-theme="dark"] .b-material{background:rgba(50,160,110,.20);color:#95e3be}
+html[data-theme="dark"] mark{background:rgba(255,205,80,.30)}
+html[data-theme="dark"] .opts li{border-color:rgba(255,255,255,.10);background:rgba(255,255,255,.04)}
+html[data-theme="dark"] .opts li .k{background:rgba(255,255,255,.08);color:var(--ink-2)}
+html[data-theme="dark"] .opts li.clickable:hover{border-color:rgba(140,155,255,.50);background:rgba(100,115,255,.12)}
+html[data-theme="dark"] .opts li.ok{border-color:rgba(85,214,166,.45)}
+html[data-theme="dark"] .opts li.ok .k{color:#06281d}
+html[data-theme="dark"] .opts li.bad{border-color:rgba(255,138,138,.45)}
+html[data-theme="dark"] .opts li.bad .k{color:#2b0808}
+html[data-theme="dark"] .opts li.sel .k{color:#0d1230}
+html[data-theme="dark"] .opts li.miss{border-color:rgba(231,180,100,.50);background:rgba(231,180,100,.13)}
+html[data-theme="dark"] .anspill{border-color:rgba(85,214,166,.40)}
+html[data-theme="dark"] .anspill.bad{border-color:rgba(255,138,138,.40)}
+html[data-theme="dark"] .hitlbl{color:#b3bcff;background:rgba(100,115,255,.18);border-color:rgba(120,134,255,.35)}
+html[data-theme="dark"] details.material{background:rgba(255,255,255,.035)}
+html[data-theme="dark"] .searchbar{background:rgba(22,28,48,.86);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 6px 22px rgba(0,0,0,.30)}
+html[data-theme="dark"] .searchbar:focus-within{border-color:rgba(140,155,255,.55);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 0 0 4px rgba(110,124,255,.16),0 6px 22px rgba(0,0,0,.30)}
+html[data-theme="dark"] .searchbar input::placeholder{color:#6f7b93}
+html[data-theme="dark"] .clr:hover{background:rgba(255,255,255,.08)}
+html[data-theme="dark"] .chip,html[data-theme="dark"] .seg button{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.10)}
+html[data-theme="dark"] .chip.on{background:#5b6cf5;border-color:#5b6cf5;color:#fff}
+html[data-theme="dark"] .seg button.on{background:var(--brand-soft);border-color:rgba(120,134,255,.55);color:var(--brand)}
+html[data-theme="dark"] .btn.ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] .btn.danger{background:rgba(255,255,255,.04);border-color:rgba(255,138,138,.40)}
+html[data-theme="dark"] .btnload{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.18)}
+html[data-theme="dark"] .resume{background:rgba(100,115,255,.15);border-color:rgba(120,134,255,.35);color:#c5cdff}
+html[data-theme="dark"] .progress{background:rgba(255,255,255,.09)}
+html[data-theme="dark"] .judge-btns button{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] .judge-btns button:hover{border-color:rgba(140,155,255,.50)}
+html[data-theme="dark"] .judge-btns button.ok{border-color:rgba(85,214,166,.45)}
+html[data-theme="dark"] .judge-btns button.bad{border-color:rgba(255,138,138,.40)}
+html[data-theme="dark"] .selftest button{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] .selftest button.yes{border-color:rgba(85,214,166,.45)}
+html[data-theme="dark"] .selftest button.no{background:rgba(231,180,100,.12);border-color:rgba(231,180,100,.40)}
+html[data-theme="dark"] .answerbox{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14)}
+html[data-theme="dark"] .summary .ring{background:conic-gradient(var(--brand) calc(var(--pct)*1%),rgba(255,255,255,.10) 0)}
+html[data-theme="dark"] .summary .ring span{background:#171d31}
+html[data-theme="dark"] .booktabs{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
+html[data-theme="dark"] .booktabs button.on{background:rgba(120,134,255,.22);color:#cdd4ff;box-shadow:none}
+html[data-theme="dark"] .book-item{background:rgba(22,28,48,.85)}
+html[data-theme="dark"] .chbar{background:rgba(255,255,255,.09)}
+html[data-theme="dark"] .mask{background:rgba(0,0,0,.60)}
+html[data-theme="dark"] .modal{background:#182036;border-color:rgba(255,255,255,.08);box-shadow:0 24px 60px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.06) inset}
+html[data-theme="dark"] .modal .mbtns .cancel{background:rgba(255,255,255,.08)}
+html[data-theme="dark"] .modal .bktext{background:rgba(255,255,255,.04)}
+html[data-theme="dark"] .toast{background:rgba(233,238,250,.95);color:#141a2c;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+html[data-theme="dark"] .storbar{background:rgba(231,180,100,.14);border-color:rgba(231,180,100,.35);color:#ecd0a0}
+html[data-theme="dark"] .storbar b{color:#f3dcb0}
+html[data-theme="dark"] .storbar .sb-sub{color:#c3a473}
+html[data-theme="dark"] .storbar .sb-x{color:#d7b877}
+html[data-theme="dark"] footer{color:#64708a}
+@media (max-width:520px){
+  html[data-theme="dark"] .qfoot{background:rgba(17,23,40,.95);border-top-color:rgba(255,255,255,.08);box-shadow:0 -6px 24px rgba(0,0,0,.35)}
+  html[data-theme="dark"] .qfoot .btn[disabled]{background:rgba(255,255,255,.07);color:#5d6883}
+}
+
+/* ========== 打印背诵清单 ========== */
+#printArea{display:none}
+@media print{
+  @page{margin:13mm 12mm}
+  html,body{background:#fff !important}
+  body.show-print{padding:0 !important;min-height:0}
+  body.show-print::before,body.show-print::after{display:none !important}
+  body.show-print > *{display:none !important}
+  body.show-print > #printArea{display:block !important}
+  #printArea{color:#111;line-height:1.55;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printArea .pr-head{border-bottom:2px solid #222;padding-bottom:5px;margin-bottom:8px}
+  #printArea .pr-title{font-size:16pt;font-weight:800;line-height:1.3}
+  #printArea .pr-sub{font-size:9pt;color:#555;margin-top:2px}
+  #printArea .pr-ch{font-size:12pt;font-weight:800;margin:12px 0 6px;padding:2px 8px;border-left:4px solid #4b5cf0;background:#f0f2fb;break-after:avoid;page-break-after:avoid}
+  #printArea .pr-q{margin:0 0 8px;padding:0 0 7px;border-bottom:1px dotted #c5c9d6;break-inside:avoid;page-break-inside:avoid}
+  #printArea .pr-stem{font-size:11pt;font-weight:600;white-space:pre-wrap;word-break:break-word}
+  #printArea .pr-qno{font-weight:800;margin-right:3px}
+  #printArea .pr-type{display:inline-block;font-size:8pt;font-weight:700;line-height:1.4;padding:0 4px;margin-right:5px;border:1px solid #888;border-radius:3px;color:#333;vertical-align:1px}
+  #printArea .pr-mat{font-size:9.5pt;color:#222;background:#f5f5f5;border:1px solid #ddd;border-radius:4px;padding:4px 7px;margin:2px 0 5px;white-space:pre-wrap;word-break:break-word;break-inside:avoid;page-break-inside:avoid}
+  #printArea .pr-opts{margin:3px 0 0 1.6em;font-size:10.5pt}
+  #printArea .pr-opts span{display:inline-block;margin-right:12px;break-inside:avoid}
+  #printArea .pr-ansbox{margin:4px 0 0 1.6em;padding:2px 0 2px 8px;border-left:3px solid #4b5cf0;background:#f7f8fd;font-size:10pt;white-space:pre-wrap;word-break:break-word}
+  #printArea .pr-ansbox .exp{color:#333;margin-top:2px}
+}
 </style>
+<script>
+/* 尽早应用主题与字号，避免深色用户先闪一下浅色 */
+(function(){try{
+  var t = localStorage.getItem("xigai.v1.theme") || "auto";
+  if(t === "auto") t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", t);
+  var f = localStorage.getItem("xigai.v1.fs") || "标准";
+  var m = {"小":0.92,"标准":1,"大":1.12,"特大":1.26};
+  if(m[f]) document.documentElement.style.setProperty("--fs", m[f]);
+}catch(e){}})();
+</script>
 </head>
 <body>
 
@@ -466,6 +639,11 @@ footer{max-width:880px;margin:22px auto 0;padding:0 16px;font-size:11.5px;color:
         <div class="hd-sub" id="hdSub">共 235 题 · 搜题即出答案</div>
       </div>
       <div class="hd-stat" id="hdStat"></div>
+      <div class="hd-tools">
+        <button class="tbtn" id="btnTheme" title="切换深色 / 浅色" aria-label="切换深色模式"><span id="themeIco">🌙</span></button>
+        <button class="tbtn" id="btnAppear" title="外观与字号" aria-label="外观与字号">Aa</button>
+        <button class="tbtn" id="btnPrint" title="打印背诵清单" aria-label="打印背诵清单">打印</button>
+      </div>
     </div>
     <nav class="tabs" id="tabs">
       <button data-view="search" class="on">搜题</button>
@@ -500,6 +678,82 @@ footer{max-width:880px;margin:22px auto 0;padding:0 16px;font-size:11.5px;color:
     <div class="mbtns">
       <button class="cancel" id="bkClose">关闭</button>
       <button class="okbtn" id="bkCopy">复制</button>
+    </div>
+  </div>
+</div>
+
+<!-- 外观弹层：深色模式 / 字号 -->
+<div class="mask" id="apmask" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal wide">
+    <div class="ico">🎨</div>
+    <h3>外观与字号</h3>
+    <p>设置只保存在这台设备的浏览器里。</p>
+    <div class="sheetbody">
+      <div class="field">
+        <label>主题</label>
+        <div class="seg sm" id="apTheme">
+          <button data-v="auto">跟随系统</button>
+          <button data-v="light">浅色</button>
+          <button data-v="dark">深色</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>字号</label>
+        <div class="seg sm" id="apFont">
+          <button data-v="0" style="font-size:12px">小</button>
+          <button data-v="1" style="font-size:13px">标准</button>
+          <button data-v="2" style="font-size:14.5px">大</button>
+          <button data-v="3" style="font-size:16px">特大</button>
+        </div>
+      </div>
+    </div>
+    <div class="sheetfoot">
+      <button class="btn" id="apDone">好了</button>
+    </div>
+  </div>
+</div>
+
+<!-- 打印背诵清单 弹层 -->
+<div class="mask" id="prmask" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal wide">
+    <div class="ico">🖨️</div>
+    <h3>打印背诵清单</h3>
+    <p>选好范围后点「生成并打印」；手机上会弹出系统打印 / 存为 PDF。</p>
+    <div class="sheetbody">
+      <div class="field">
+        <label>题源</label>
+        <div class="seg sm" id="prSrc">
+          <button data-v="all" class="on">全部题库</button>
+          <button data-v="mark">刷题本</button>
+          <button data-v="wrong">错题本</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>章节</label>
+        <div class="seg sm" id="prCh">
+          <button data-v="all" class="on">全部</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>题型</label>
+        <div class="seg sm" id="prKind">
+          <button data-v="all" class="on">全部</button>
+          <button data-v="obj">客观题</button>
+          <button data-v="subj">主观题</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>形式</label>
+        <div class="seg sm" id="prAns">
+          <button data-v="1" class="on">题目 + 答案（背诵）</button>
+          <button data-v="0">只出题目（默写自测）</button>
+        </div>
+      </div>
+    </div>
+    <div class="hint" id="prCount" style="text-align:center;margin-top:4px">共 0 题</div>
+    <div class="sheetfoot">
+      <button class="btn ghost" id="prCancel">取消</button>
+      <button class="btn" id="prGo">生成并打印</button>
     </div>
   </div>
 </div>
@@ -693,7 +947,7 @@ function metaHTML(it){
 }
 function starBtn(it){
   const on = inBook(it.id);
-  return `<button class="clr starbtn" data-book="${it.id}" title="加入刷题本" style="font-size:16px;color:${on?'#e6a817':'#b7bfd0'}">${on?'★':'☆'}</button>`;
+  return `<button class="clr starbtn" data-book="${it.id}" title="加入刷题本" style="font-size:16px;color:${on?'var(--star-on)':'var(--star-off)'}">${on?'★':'☆'}</button>`;
 }
 function materialHTML(it, open){
   if(!it.material) return "";
@@ -708,6 +962,45 @@ function renderHeadStat(){
     ? `已练 <b>${s.answered}</b> 题 · 正确率 <b>${rate}%</b>`
     : `题库已就绪`;
 }
+
+/* ============ 外观偏好：深色模式 / 字号 ============ */
+const TKEY = KEY + ".theme", FKEY = KEY + ".fs";
+const FS_NAMES = ["小","标准","大","特大"];
+const FS_VALUES = [0.92, 1, 1.12, 1.26];
+function prefGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function prefSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+let themeMode = prefGet(TKEY) || "auto";           // auto | light | dark
+let fsIdx = Math.max(0, FS_NAMES.indexOf(prefGet(FKEY) || "标准"));
+const mqDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+function effectiveTheme(){ return themeMode === "auto" ? (mqDark && mqDark.matches ? "dark" : "light") : themeMode; }
+function applyTheme(){
+  const t = effectiveTheme();
+  document.documentElement.dataset.theme = t;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute("content", t === "dark" ? "#0e1322" : "#4b5cf0");
+  const ico = document.getElementById("themeIco");
+  if(ico) ico.textContent = t === "dark" ? "☀️" : "🌙";
+  document.querySelectorAll("#apTheme button").forEach(b => b.classList.toggle("on", b.dataset.v === themeMode));
+}
+function setThemeMode(m){
+  themeMode = m; prefSet(TKEY, m); applyTheme();
+  uiToast(m === "auto" ? "主题：跟随系统" : (m === "dark" ? "已切到深色模式 🌙" : "已切到浅色模式 ☀️"));
+}
+if(mqDark){
+  const onSys = () => { if(themeMode === "auto") applyTheme(); };
+  if(mqDark.addEventListener) mqDark.addEventListener("change", onSys); else if(mqDark.addListener) mqDark.addListener(onSys);
+}
+function applyFs(){
+  document.documentElement.style.setProperty("--fs", FS_VALUES[fsIdx]);
+  document.querySelectorAll("#apFont button").forEach(b => b.classList.toggle("on", +b.dataset.v === fsIdx));
+}
+function setFs(i){
+  fsIdx = Math.max(0, Math.min(FS_NAMES.length - 1, i));
+  prefSet(FKEY, FS_NAMES[fsIdx]); applyFs();
+  uiToast("字号：" + FS_NAMES[fsIdx]);
+}
+function openMask(sel){ const m = $(sel); m.classList.add("show"); m.setAttribute("aria-hidden", "false"); }
+function closeMask(sel){ const m = $(sel); m.classList.remove("show"); m.setAttribute("aria-hidden", "true"); }
 
 /* ============ 状态 ============ */
 const S = {
@@ -911,7 +1204,7 @@ function resultCardHTML(it, tokens, hit, idx){
   // 首屏卡片轻微错开入场，后续“显示更多”不加动画避免掉帧
   const anim = (typeof idx === "number" && idx < 12) ? ` class="card stagger" style="animation-delay:${idx * 22}ms"` : ` class="card"`;
   return `<article${anim}>
-    ${metaHTML(it).replace("</div>", hitLbl + starBtn(it) + "</div>")}
+    ${metaHTML(it).replace("</div>", hitLbl + `<button class="clr copybtn" data-copy="${it.id}" title="复制题干（不含答案）">复制题干</button>` + starBtn(it) + "</div>")}
     ${materialHTML(it)}
     <p class="stem">${tokens.length ? hi(it.stem, tokens) : esc(it.stem)}</p>
     ${opts}
@@ -925,7 +1218,7 @@ MAIN.addEventListener("click", e => {
   if(!b) return;
   const on = toggleBook(b.dataset.book);
   b.textContent = on ? "★" : "☆";
-  b.style.color = on ? "#e6a817" : "#b7bfd0";
+  b.style.color = on ? "var(--star-on)" : "var(--star-off)";
 });
 MAIN.addEventListener("click", e => {
   const more = e.target.closest(".morelnk");
@@ -1085,7 +1378,7 @@ function renderSession(){
       <button class="btn ghost sm" id="quit">结束</button>
     </div>
     <article class="card qcard" id="qcard">
-      ${metaHTML(it).replace("</div>", `<span class="sp"></span><button class="btn ghost sm" data-book2="${it.id}" style="padding:6px 11px">${inBook(it.id)?"★ 已在刷题本":"☆ 加入刷题本"}</button></div>`)}
+      ${metaHTML(it).replace("</div>", `<span class="sp"></span><span class="qacts"><button class="btn ghost sm" data-copy="${it.id}" title="复制题干（不含答案）" style="padding:6px 11px">复制题干</button><button class="btn ghost sm" data-book2="${it.id}" style="padding:6px 11px">${inBook(it.id)?"★ 已在刷题本":"☆ 加入刷题本"}</button></span></div>`)}
       ${materialHTML(it, true)}
       <p class="stem">${esc(it.stem)}</p>
       ${bodyHTML(it, st, !!(s.revealed && s.revealed[it.id]))}
@@ -1473,11 +1766,114 @@ function bookItemHTML(it, tab){
     ${full}
     <div class="bookacts">
       <button class="btn ghost sm" data-open="${it.id}">展开 / 收起</button>
+      <button class="btn ghost sm" data-copy="${it.id}" title="复制题干（不含答案）">复制题干</button>
       ${tab==="wrong" ? `<button class="btn soft sm" data-known="${it.id}">已掌握</button>` : ""}
       <button class="btn ghost sm" data-rm="${it.id}">移除</button>
     </div>
   </article>`;
 }
+
+/* ============ 复制题干（不含答案） ============ */
+async function tryCopy(text){
+  try{ await navigator.clipboard.writeText(text); return true; }catch(e){}
+  try{
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return ok;
+  }catch(e){ return false; }
+}
+async function copyPlain(text, okMsg){
+  if(await tryCopy(text)){ uiToast(okMsg || "已复制 ✓"); return true; }
+  openTextBox(text);
+  return false;
+}
+function plainQ(it){
+  const lines = [`【${TYPE_NAME[it.type]}】第 ${qno(it)} 题（${it.chapter}）`];
+  if(it.material) lines.push("材料：" + it.material);
+  lines.push(it.stem);
+  if(it.options && it.options.length) lines.push(it.options.map(o => `${o.k}. ${o.t}`).join("\n"));
+  return lines.join("\n");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-copy]");
+  if(!b) return;
+  const it = BY_ID[b.dataset.copy];
+  if(it) copyPlain(plainQ(it), "已复制题干 ✓（不含答案）");
+});
+
+/* ============ 打印背诵清单 ============ */
+const PR = { src:"all", ch:"all", kind:"all", ans:true };
+function prPool(){
+  let list = poolBySource(PR.src);
+  if(PR.ch !== "all") list = list.filter(it => it.chapter === PR.ch);
+  if(PR.kind === "obj") list = list.filter(it => OBJECTIVE.has(it.type));
+  else if(PR.kind === "subj") list = list.filter(it => !OBJECTIVE.has(it.type));
+  return list.slice().sort((a,b) => (a.chIdx - b.chIdx) || (qno(a) - qno(b)));
+}
+function syncPrintSheet(){
+  $("#prSrc [data-v=\"all\"]").textContent = `全部题库 ${ITEMS.length}`;
+  $("#prSrc [data-v=\"mark\"]").textContent = `刷题本 ${store.bookmarks.length}`;
+  $("#prSrc [data-v=\"wrong\"]").textContent = `错题本 ${Object.keys(store.wrong).length}`;
+  [["#prSrc", PR.src], ["#prCh", PR.ch], ["#prKind", PR.kind], ["#prAns", PR.ans ? "1" : "0"]].forEach(([sel, v]) => {
+    document.querySelectorAll(sel + " button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  });
+  const n = prPool().length;
+  $("#prCount").innerHTML = n ? `将打印 <b>${n}</b> 题` : "这个范围里没有题目，换个范围试试";
+  $("#prGo").disabled = !n;
+}
+function buildPrintHTML(){
+  const list = prPool();
+  const scopeName = {all:"全部题库", mark:"刷题本", wrong:"错题本"}[PR.src] || "全部题库";
+  const kindName = {all:"全部题型", obj:"客观题（单选·多选·判断）", subj:"主观题（简答·论述·材料）"}[PR.kind] || "";
+  const d = new Date();
+  const ds = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  let html = `<div class="pr-head"><div class="pr-title">${esc(DATA.title)} · 背诵清单</div>
+    <div class="pr-sub">范围：${scopeName} · ${PR.ch === "all" ? "全部章节" : esc(PR.ch)} · ${kindName} · ${PR.ans ? "题目 + 答案与解析" : "只出题目（默写自测用）"} · 共 ${list.length} 题 · ${ds}</div></div>`;
+  let curCh = null, lastMat = null;
+  list.forEach(it => {
+    if(it.chapter !== curCh){
+      curCh = it.chapter; lastMat = null;
+      html += `<div class="pr-ch">${esc(curCh)}</div>`;
+    }
+    const mk = it.material ? it.material.slice(0, 60) : null;
+    if(mk && mk !== lastMat) html += `<div class="pr-mat">${esc(it.material)}</div>`;
+    lastMat = mk;
+    const isObj = OBJECTIVE.has(it.type);
+    const opts = (it.options && it.options.length)
+      ? `<div class="pr-opts">${it.options.map(o => `<span><b>${esc(o.k)}.</b> ${esc(o.t)}</span>`).join("")}</div>`
+      : "";
+    let ans = "";
+    if(PR.ans){
+      ans = isObj
+        ? `<div class="pr-ansbox"><b>答案：${esc(ansText(it))}</b>${it.explain ? `<div class="exp">解析：${esc(it.explain)}</div>` : ""}</div>`
+        : `<div class="pr-ansbox"><b>参考答案：</b>${esc(it.answer)}</div>`;
+    }
+    html += `<div class="pr-q"><div class="pr-stem"><span class="pr-qno">${qno(it)}.</span><span class="pr-type">${esc(TYPE_NAME[it.type])}</span>${esc(it.stem)}</div>${opts}${ans}</div>`;
+  });
+  return html;
+}
+function doPrint(){
+  if(!prPool().length){ uiToast("这个范围里没有题目"); return; }
+  let pa = document.getElementById("printArea");
+  if(!pa){ pa = document.createElement("div"); pa.id = "printArea"; document.body.appendChild(pa); }
+  pa.innerHTML = buildPrintHTML();
+  closeMask("#prmask");
+  setTimeout(() => {
+    document.body.classList.add("show-print");
+    try{ window.print(); }
+    catch(e){ document.body.classList.remove("show-print"); uiToast("当前环境不支持打印，请在浏览器里打开再试", 2600); }
+  }, 60);
+}
+window.addEventListener("beforeprint", () => {
+  const pa = document.getElementById("printArea");
+  if(pa && pa.innerHTML) document.body.classList.add("show-print");
+});
+window.addEventListener("afterprint", () => { document.body.classList.remove("show-print"); });
 
 /* ============ 备份 ============ */
 function backupJSON(){
@@ -1547,6 +1943,20 @@ function closeBackupBox(){
   mask.classList.remove("show");
   mask.setAttribute("aria-hidden", "true");
 }
+/* 自动复制失败时（如在限制剪贴板的预览框里），弹出文本让用户手动全选复制 */
+function openTextBox(text){
+  const mask = $("#bkmask"), ta = $("#bktext"), ok = $("#bkCopy");
+  mask.dataset.mode = "plain";
+  ta.value = text || "";
+  ta.readOnly = true;
+  ta.placeholder = "";
+  $("#bkTitle").textContent = "复制文本";
+  $("#bkTip").textContent = "当前环境不能自动复制：长按下面文字全选（或点「全选并复制」），再复制即可。";
+  ok.textContent = "全选并复制";
+  mask.classList.add("show");
+  mask.setAttribute("aria-hidden", "false");
+  ta.focus(); ta.select();
+}
 $("#bkClose").addEventListener("click", closeBackupBox);
 $("#bkmask").addEventListener("click", e => { if(e.target.id === "bkmask") closeBackupBox(); });
 document.addEventListener("keydown", e => {
@@ -1554,7 +1964,7 @@ document.addEventListener("keydown", e => {
 });
 $("#bkCopy").addEventListener("click", async () => {
   const mask = $("#bkmask");
-  if(mask.dataset.mode === "export"){
+  if(mask.dataset.mode === "export" || mask.dataset.mode === "plain"){
     const ta = $("#bktext");
     ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
     let ok = false;
@@ -1596,6 +2006,29 @@ if(!storageOK){
   $("#sbClose").addEventListener("click", () => bar.remove());
   $("#ft").innerHTML = `在线版本 · 无需登录直接使用<br>题库来源：《习概》（上）期末复习题 · 共 ${ITEMS.length} 题`;
 }
+/* ============ 启动：外观 / 打印 / 复制 事件 ============ */
+applyTheme(); applyFs();
+$("#btnTheme").addEventListener("click", () => setThemeMode(effectiveTheme() === "dark" ? "light" : "dark"));
+$("#btnAppear").addEventListener("click", () => { applyTheme(); applyFs(); openMask("#apmask"); });
+$("#apDone").addEventListener("click", () => closeMask("#apmask"));
+$("#apmask").addEventListener("click", e => { if(e.target.id === "apmask") closeMask("#apmask"); });
+$("#apTheme").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if(b) setThemeMode(b.dataset.v); });
+$("#apFont").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if(b) setFs(+b.dataset.v); });
+DATA.chapters.forEach(ch => { const b = document.createElement("button"); b.dataset.v = ch; b.textContent = ch; $("#prCh").appendChild(b); });
+$("#prSrc").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if(b){ PR.src = b.dataset.v; syncPrintSheet(); } });
+$("#prCh").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if(b){ PR.ch = b.dataset.v; syncPrintSheet(); } });
+$("#prKind").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if(b){ PR.kind = b.dataset.v; syncPrintSheet(); } });
+$("#prAns").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if(b){ PR.ans = b.dataset.v === "1"; syncPrintSheet(); } });
+$("#btnPrint").addEventListener("click", () => { syncPrintSheet(); openMask("#prmask"); });
+$("#prGo").addEventListener("click", doPrint);
+$("#prCancel").addEventListener("click", () => closeMask("#prmask"));
+$("#prmask").addEventListener("click", e => { if(e.target.id === "prmask") closeMask("#prmask"); });
+document.addEventListener("keydown", e => {
+  if(e.key !== "Escape") return;
+  if($("#prmask").classList.contains("show")) closeMask("#prmask");
+  if($("#apmask").classList.contains("show")) closeMask("#apmask");
+});
+
 renderHeadStat();
 S.resume = loadSession();
 go("search");
