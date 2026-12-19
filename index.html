@@ -615,6 +615,91 @@ html[data-theme="dark"] footer{color:#64708a}
   #printArea .pr-ansbox{margin:4px 0 0 1.6em;padding:2px 0 2px 8px;border-left:3px solid #4b5cf0;background:#f7f8fd;font-size:10pt;white-space:pre-wrap;word-break:break-word}
   #printArea .pr-ansbox .exp{color:#333;margin-top:2px}
 }
+
+/* ========== App 化：底部页签栏（手机）/ 刷题操作条 / 答题卡 / 动效 ========== */
+.tabbar{display:none}
+/* 刷题页顶部题号做成可点的胶囊（打开答题卡） */
+.qcount{cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:9px;border:1px solid var(--glass-line);background:rgba(255,255,255,.55);min-height:30px}
+html[data-theme="dark"] .qcount{background:rgba(255,255,255,.06)}
+.qcount .qico{width:13px;height:13px;opacity:.7}
+.qcount:active{transform:scale(.96)}
+
+/* 「继续上次」卡片 */
+.resumecard{display:flex;align-items:center;gap:11px;padding:12px 14px;border:1px solid rgba(140,155,255,.45);background:linear-gradient(180deg,rgba(238,240,255,.95),rgba(255,255,255,.85))}
+html[data-theme="dark"] .resumecard{border-color:rgba(120,134,255,.40);background:linear-gradient(180deg,rgba(80,95,220,.20),rgba(22,28,48,.85))}
+.rc-ico{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#5a69f5,#7c4bf0);color:#fff;box-shadow:0 5px 14px rgba(75,92,240,.28)}
+.rc-main{flex:1;min-width:0}
+.rc-main b{display:block;font-size:calc(14.5px * var(--fs));font-weight:700;line-height:1.35}
+.rc-main span{display:block;font-size:calc(12px * var(--fs));color:var(--ink-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-btns{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+
+/* 答对 / 答错小动效 */
+@keyframes popOk{0%{transform:scale(1)}45%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes shakeBad{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.qcard.anim .opts li.ok,.qcard.anim .judge-btns button.ok{animation:popOk .26s ease}
+.qcard.anim .opts li.bad,.qcard.anim .judge-btns button.bad{animation:shakeBad .34s ease}
+.qcard.anim .verdict{animation:riseIn .22s ease both}
+
+/* 本轮完成的小庆祝 */
+.summary{position:relative;overflow:hidden}
+.confetti{position:absolute;left:0;right:0;top:0;height:0;pointer-events:none}
+.confetti i{position:absolute;top:-6px;width:7px;height:11px;border-radius:2px;opacity:0;animation:confettiFall 1.5s ease-in forwards}
+@keyframes confettiFall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(280px) rotate(560deg)}}
+
+/* 答题卡 */
+.cslegend{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;font-size:calc(11.5px * var(--fs));color:var(--ink-3);margin-top:8px}
+.cslegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.cslegend .l-ok{background:var(--ok)}
+.cslegend .l-bad{background:var(--bad)}
+.cslegend .l-seen{background:var(--brand)}
+.cslegend .l-none{box-shadow:inset 0 0 0 1.5px var(--ink-3)}
+.csgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:7px;margin-top:12px;max-height:44vh;overflow:auto;padding:2px;overscroll-behavior:contain}
+.csb{height:40px;border-radius:10px;border:1.5px solid var(--line);background:rgba(255,255,255,.6);font-weight:700;font-size:calc(13px * var(--fs));color:var(--ink-2);display:grid;place-items:center;font-variant-numeric:tabular-nums;transition:transform .1s}
+html[data-theme="dark"] .csb{background:rgba(255,255,255,.05)}
+.csb:active{transform:scale(.93)}
+.csb.ok{background:var(--ok-soft);border-color:rgba(120,200,165,.55);color:var(--ok)}
+.csb.bad{background:var(--bad-soft);border-color:rgba(240,170,170,.55);color:var(--bad)}
+.csb.seen{background:var(--brand-soft);border-color:rgba(140,155,255,.45);color:var(--brand)}
+.csb.cur{outline:2.5px solid var(--brand);outline-offset:-1px}
+.cscur{font-size:calc(12px * var(--fs));color:var(--ink-3);text-align:center;margin-top:10px}
+
+/* 手机端：底部页签栏 + 刷题操作条 */
+@media (max-width:520px){
+  .tabs{display:none}
+  body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+  body.hasqfoot{padding-bottom:92px}
+  .tabbar{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;
+    padding:5px 8px calc(5px + env(safe-area-inset-bottom));
+    background:var(--glass);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+    border-top:1px solid var(--glass-line);
+    box-shadow:0 -6px 24px rgba(30,41,80,.08);
+  }
+  .tabbar button{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    min-height:50px;padding:3px 2px;border-radius:12px;
+    font-size:11px;font-weight:600;color:var(--ink-3);line-height:1.2;
+    transition:color .16s,transform .12s;
+  }
+  .tabbar button:active{transform:scale(.94)}
+  .tabbar button .tsvg{display:grid;place-items:center;width:46px;height:26px;border-radius:999px;transition:background .18s,color .18s}
+  .tabbar button svg{width:22px;height:22px;display:block}
+  .tabbar button.on{color:var(--brand)}
+  .tabbar button.on .tsvg{background:var(--brand-soft)}
+  body.hasqfoot .tabbar{display:none}
+  body.hasqfoot footer{display:none}
+  body.embed .tabbar{padding-right:120px}
+  .qfoot .btn{min-width:0}
+  .qfoot .btn.ghost{flex:0 0 38%}
+  footer{margin-bottom:4px}
+}
+@media (max-width:520px) and (prefers-reduced-motion:reduce){
+  .tabbar{background:var(--card)}
+}
+@media (prefers-reduced-motion:reduce){
+  .qcard.anim .opts li.ok,.qcard.anim .opts li.bad,.qcard.anim .judge-btns button.ok,.qcard.anim .judge-btns button.bad,.qcard.anim .verdict,.confetti i{animation:none!important}
+  .confetti{display:none}
+}
 </style>
 <script>
 /* 尽早应用主题与字号，避免深色用户先闪一下浅色 */
@@ -654,6 +739,22 @@ html[data-theme="dark"] footer{color:#64708a}
 </header>
 
 <main class="wrap" id="main"></main>
+
+<!-- 手机底部页签栏（桌面隐藏，像 App 的底部导航） -->
+<nav class="tabbar" id="tabbar" aria-label="主导航">
+  <button data-view="search" class="on" aria-label="搜题">
+    <span class="tsvg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg></span>
+    <span>搜题</span>
+  </button>
+  <button data-view="quiz" aria-label="刷题">
+    <span class="tsvg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.12 2.12 0 0 0-3-3L5 17v3z"></path><path d="M14 7l3 3"></path></svg></span>
+    <span>刷题</span>
+  </button>
+  <button data-view="books" aria-label="我的本子">
+    <span class="tsvg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.6L5 21V4.5a1 1 0 0 1 1-1z"></path></svg></span>
+    <span>我的本子</span>
+  </button>
+</nav>
 
 <!-- 页内确认弹层：代替系统 confirm，避免微信/预览框里卡死 -->
 <div class="mask" id="mask" role="dialog" aria-modal="true" aria-hidden="true">
@@ -754,6 +855,24 @@ html[data-theme="dark"] footer{color:#64708a}
     <div class="sheetfoot">
       <button class="btn ghost" id="prCancel">取消</button>
       <button class="btn" id="prGo">生成并打印</button>
+    </div>
+  </div>
+</div>
+
+<!-- 答题卡弹层（刷题时点顶部题号打开） -->
+<div class="mask" id="csmask" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal wide">
+    <h3>答题卡</h3>
+    <div class="cslegend">
+      <span><i class="l-ok"></i>答对</span>
+      <span><i class="l-bad"></i>答错</span>
+      <span><i class="l-seen"></i>看过答案</span>
+      <span><i class="l-none"></i>未答</span>
+    </div>
+    <div class="csgrid" id="csgrid"></div>
+    <div class="cscur" id="csInfo"></div>
+    <div class="sheetfoot">
+      <button class="btn ghost" id="csClose">关闭</button>
     </div>
   </div>
 </div>
@@ -1014,20 +1133,39 @@ const S = {
 
 /* ============ 路由 ============ */
 const MAIN = $("#main");
-function go(view){
+const VIEWS = ["search","quiz","books"];
+function viewFromHash(){
+  const h = (location.hash || "").replace(/^#\/?/, "");
+  return VIEWS.includes(h) ? h : "search";
+}
+function go(view, opts){
+  opts = opts || {};
   S.view = view;
-  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.view === view));
+  document.querySelectorAll("#tabs button, #tabbar button").forEach(b => b.classList.toggle("on", b.dataset.view === view));
   if(view === "search") renderSearch();
   else if(view === "quiz") renderQuiz();
   else renderBooks();
+  if(!opts.fromHistory){
+    const want = "#" + view;
+    if(location.hash !== want){
+      // 写进地址栏：手机/浏览器的返回键能回到上一个页签，而不是直接退出
+      try{ history.pushState({view}, "", want); }catch(e){}
+    }
+  }
   window.scrollTo({top:0, behavior:"instant"});
 }
-document.getElementById("tabs").addEventListener("click", e => {
-  const b = e.target.closest("button[data-view]");
-  if(!b) return;
-  // 切到其它页时保留本轮进度，回来能接着刷
-  go(b.dataset.view);
+["tabs","tabbar"].forEach(id => {
+  const nav = document.getElementById(id);
+  if(!nav) return;
+  nav.addEventListener("click", e => {
+    const b = e.target.closest("button[data-view]");
+    if(!b) return;
+    if(b.dataset.view === S.view){ window.scrollTo({top:0, behavior:"smooth"}); return; }
+    // 切到其它页时保留本轮进度，回来能接着刷
+    go(b.dataset.view);
+  });
 });
+window.addEventListener("popstate", () => go(viewFromHash(), {fromHistory: true}));
 
 /* ============ 搜题 ============ */
 const HIT_FIELDS = [["stem",100,"题干"],["opt",45,"选项"],["answer",30,"答案"],["explain",12,"解析"],["material",6,"材料"]];
@@ -1273,9 +1411,14 @@ function renderQuiz(){
   const n = buildPool().length;
   const markN = store.bookmarks.length, wrongN = Object.keys(store.wrong).length;
   const rm = S.resume;
+  const rmDone = rm ? Object.keys(rm.answers || {}).length : 0;
   MAIN.innerHTML = `
   <div class="vp" style="padding-top:12px">
-    ${rm ? `<div class="resume"><b>上次刷到第 ${rm.i+1} / ${rm.pool.length} 题</b><span class="sp"></span><button class="btn soft sm" id="resumeGo">继续</button><button class="btn ghost sm" id="resumeDrop">不要了</button></div>` : ""}
+    ${rm ? `<div class="card resumecard">
+      <div class="rc-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"></path></svg></div>
+      <div class="rc-main"><b>继续上次刷题</b><span>第 ${rm.i+1} / ${rm.pool.length} 题 · 已答 ${rmDone} 题</span></div>
+      <div class="rc-btns"><button class="btn sm" id="resumeGo">继续</button><button class="btn ghost sm" id="resumeDrop">不刷了</button></div>
+    </div>` : ""}
     <div class="panel">
       <div class="field">
         <label>题源</label>
@@ -1369,12 +1512,14 @@ function renderSession(){
   const st = s.answers[it.id];
   const isSubj = !OBJECTIVE.has(it.type);
   const nextDisabled = !(st || isSubj);
+  const prevDisabled = s.i === 0;
+  const nextLabel = s.i === s.pool.length - 1 ? "完成本轮 ✓" : "下一题 →";
   document.body.classList.add("hasqfoot");
   MAIN.innerHTML = `
   <div class="vp" style="padding-top:12px">
     <div class="qhead">
       <div class="progress"><i style="width:${pct}%"></i></div>
-      <div class="qcount">${s.i+1} / ${s.pool.length}</div>
+      <button class="qcount" id="openCard" title="答题卡" aria-label="答题卡">${s.i+1} / ${s.pool.length}<svg class="qico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"></rect><rect x="13" y="3" width="8" height="8" rx="2"></rect><rect x="3" y="13" width="8" height="8" rx="2"></rect><rect x="13" y="13" width="8" height="8" rx="2"></rect></svg></button>
       <button class="btn ghost sm" id="quit">结束</button>
     </div>
     <article class="card qcard" id="qcard">
@@ -1384,19 +1529,21 @@ function renderSession(){
       ${bodyHTML(it, st, !!(s.revealed && s.revealed[it.id]))}
       <div id="feedback"></div>
       <div class="actions">
+        <button class="btn ghost" id="prev" ${prevDisabled ? "disabled" : ""}>← 上一题</button>
         <span class="sp"></span>
-        <button class="btn" id="next" ${nextDisabled ? "disabled" : ""}>下一题 →</button>
+        <button class="btn" id="next" ${nextDisabled ? "disabled" : ""}>${nextLabel}</button>
       </div>
     </article>
     <p class="hint kbdhint" style="text-align:center;margin-top:6px">键盘：1~5 选选项 · 空格看答案 · Enter 下一题</p>
   </div>
   <div class="qfoot">
-    <span class="kbd hint" style="flex:0 0 auto">${s.i+1}/${s.pool.length}</span>
-    <button class="btn" id="nextM" ${nextDisabled ? "disabled" : ""}>下一题 →</button>
+    <button class="btn ghost" id="prevM" ${prevDisabled ? "disabled" : ""}>← 上一题</button>
+    <button class="btn" id="nextM" ${nextDisabled ? "disabled" : ""}>${nextLabel}</button>
   </div>`;
   if(st) paintFeedback(it, st);
   else if(!OBJECTIVE.has(it.type) && s.revealed && s.revealed[it.id]) paintFeedback(it, {ok:false, pick:"self"});
   bindSessionEvents(it);
+  bindSwipe($("#qcard"));
 }
 
 function bodyHTML(it, st, revealed){
@@ -1458,6 +1605,12 @@ function bindSessionEvents(it){
   if(nx) nx.addEventListener("click", () => nextQuestion());
   const nxm = $("#nextM");
   if(nxm) nxm.addEventListener("click", () => nextQuestion());
+  const pv = $("#prev");
+  if(pv) pv.addEventListener("click", () => prevQuestion());
+  const pvm = $("#prevM");
+  if(pvm) pvm.addEventListener("click", () => prevQuestion());
+  const oc = $("#openCard");
+  if(oc) oc.addEventListener("click", openCardSheet);
   $("#quit").addEventListener("click", async () => {
     const answered = Object.keys(S.session.answers).length;
     const yes = await uiConfirm({
@@ -1487,22 +1640,35 @@ function record(it, ok, pick){
   return true;
 }
 
+function haptic(p){ try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} }
+function flashAnim(){
+  const c = $("#qcard"); if(!c) return;
+  c.classList.remove("anim"); void c.offsetWidth; c.classList.add("anim");
+  clearTimeout(flashAnim._t);
+  flashAnim._t = setTimeout(() => { const cc = $("#qcard"); if(cc) cc.classList.remove("anim"); }, 600);
+}
 function answerSingle(it, k){
   const ok = k === it.answer;
   if(!record(it, ok, k)) return;
+  haptic(ok ? 12 : [10, 40, 12]);
   rerenderCurrent();
+  flashAnim();
 }
 
 function answerMulti(it, pick){
   const ok = pick === it.answer.split("").sort().join("");
   if(!record(it, ok, pick)) return;
+  haptic(ok ? 12 : [10, 40, 12]);
   rerenderCurrent();
+  flashAnim();
 }
 
 function answerJudge(it, v){
   const ok = v === it.answer;
   if(!record(it, ok, v)) return;
+  haptic(ok ? 12 : [10, 40, 12]);
   rerenderCurrent();
+  flashAnim();
 }
 
 function revealSubjective(it){
@@ -1527,6 +1693,7 @@ function markSelf(it, remembered){
   bumpCh(it, remembered);
   save(); renderHeadStat();
   saveSession();
+  haptic(8);
   nextQuestion();
 }
 
@@ -1561,13 +1728,83 @@ function paintFeedback(it, st){
   }
 }
 
+function canNext(){
+  const s = S.session; if(!s) return false;
+  const it = s.pool[s.i];
+  return !!it && !!(s.answers[it.id] || !OBJECTIVE.has(it.type));
+}
 function nextQuestion(){
   const s = S.session;
-  if(!s) return;
+  if(!s || !canNext()) return;
   s.i += 1;
   saveSession();
   if(s.i >= s.pool.length) renderSummary();
   else renderSession();
+}
+function prevQuestion(){
+  const s = S.session;
+  if(!s || s.i <= 0) return;
+  s.i -= 1;
+  saveSession();
+  renderSession();
+}
+/* 手机上左右滑动翻题：左滑下一题、右滑上一题 */
+function bindSwipe(card){
+  if(!card) return;
+  let sx = 0, sy = 0, st = 0;
+  card.addEventListener("touchstart", e => {
+    if(e.touches.length !== 1) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
+  }, {passive: true});
+  card.addEventListener("touchend", e => {
+    if(e.changedTouches.length !== 1) return;
+    if(Date.now() - st > 700) return;
+    if(document.querySelector(".mask.show")) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if(Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+    if(dx < 0){
+      if(!canNext()){
+        const s = S.session;
+        if(s && OBJECTIVE.has(s.pool[s.i].type)) uiToast("先用上方按钮作答，再翻下一题哦");
+        return;
+      }
+      nextQuestion();
+    } else {
+      prevQuestion();
+    }
+  }, {passive: true});
+}
+/* 答题卡：题号宫格，看对错、点题号跳题 */
+function openCardSheet(){
+  const s = S.session; if(!s) return;
+  const grid = $("#csgrid");
+  grid.innerHTML = s.pool.map((it, i) => {
+    const a = s.answers[it.id];
+    const seen = !a && s.revealed && s.revealed[it.id];
+    const cls = a ? (a.ok ? "ok" : "bad") : (seen ? "seen" : "");
+    const st = a ? (a.ok ? "，答对" : "，答错") : (seen ? "，看过答案" : "，未答");
+    return `<button class="csb ${cls}${i === s.i ? " cur" : ""}" data-i="${i}" aria-label="第 ${i+1} 题${st}">${i+1}</button>`;
+  }).join("");
+  const done = Object.keys(s.answers).length;
+  $("#csInfo").textContent = `已答 ${done}/${s.pool.length} 题 · 答对 ${s.right} 题 · 点题号可跳题`;
+  openMask("#csmask");
+}
+function celebrate(card){
+  if(!card) return;
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = document.createElement("div");
+  box.className = "confetti";
+  const colors = ["#4b5cf0","#7c4bf0","#f59e0b","#10b981","#ef4444","#3b82f6"];
+  for(let i = 0; i < 18; i++){
+    const d = document.createElement("i");
+    d.style.left = (5 + Math.random() * 90) + "%";
+    d.style.background = colors[i % colors.length];
+    d.style.animationDelay = (Math.random() * 0.25) + "s";
+    box.appendChild(d);
+  }
+  card.appendChild(box);
+  setTimeout(() => box.remove(), 2300);
 }
 
 function renderSummary(){
@@ -1604,12 +1841,13 @@ function renderSummary(){
     renderSession();
   });
   $("#back").addEventListener("click", () => { S.session = null; clearSession(); renderQuiz(); });
+  if(done >= total && total > 0) celebrate($(".summary"));
 }
 
 /* 键盘 */
 document.addEventListener("keydown", e => {
   if(S.view !== "quiz" || !S.session) return;
-  if(document.querySelector("#mask").classList.contains("show")) return; // 弹层打开时不响应刷题快捷键
+  if(document.querySelector(".mask.show")) return; // 弹层打开时不响应刷题快捷键
   const tag = (e.target.tagName || "").toLowerCase();
   if(tag === "input" || tag === "textarea") return;
   const s = S.session, it = s.pool[s.i];
@@ -1617,6 +1855,8 @@ document.addEventListener("keydown", e => {
   if(e.key === " " && !OBJECTIVE.has(it.type) && !s.answers[it.id]){
     e.preventDefault(); revealSubjective(it); return;
   }
+  if(e.key === "ArrowRight"){ e.preventDefault(); nextQuestion(); return; }
+  if(e.key === "ArrowLeft"){ e.preventDefault(); prevQuestion(); return; }
   if(e.key === "Enter"){
     if(s.answers[it.id] || !OBJECTIVE.has(it.type)) { e.preventDefault(); nextQuestion(); }
     else if(it.type === "multi" && $("#submit") && !$("#submit").disabled){ e.preventDefault(); $("#submit").click(); }
@@ -1691,9 +1931,7 @@ function renderBooks(){
     const pool = buildPool();
     S.session = makeSession(pool);
     saveSession();
-    S.view = "quiz";
-    document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.view === "quiz"));
-    renderSession();
+    go("quiz");
   });
   $("#clear").addEventListener("click", async () => {
     const isMark = tab === "mark";
@@ -2027,11 +2265,22 @@ document.addEventListener("keydown", e => {
   if(e.key !== "Escape") return;
   if($("#prmask").classList.contains("show")) closeMask("#prmask");
   if($("#apmask").classList.contains("show")) closeMask("#apmask");
+  if($("#csmask").classList.contains("show")) closeMask("#csmask");
+});
+/* 答题卡弹层事件 */
+$("#csClose").addEventListener("click", () => closeMask("#csmask"));
+$("#csmask").addEventListener("click", e => { if(e.target.id === "csmask") closeMask("#csmask"); });
+$("#csgrid").addEventListener("click", e => {
+  const b = e.target.closest("[data-i]"); if(!b) return;
+  const s = S.session; if(!s) return;
+  const i = +b.dataset.i;
+  if(i < 0 || i >= s.pool.length) return;
+  s.i = i; saveSession(); closeMask("#csmask"); renderSession();
 });
 
 renderHeadStat();
 S.resume = loadSession();
-go("search");
+go(viewFromHash(), {fromHistory: true});
 </script>
 </body>
 </html>
