@@ -14,7 +14,7 @@ jobs:
 
       - name: 下载最新页面
         run: |
-          curl -fSL "https://static-res.xfinfr.com/loomy/static-share/sites/TH32AZbaDMt9/index.html" -o index.html
+          curl -fSL "https://static-res.xfinfr.com/loomy/static-share/sites/9Vkm_OBhLGYw/index.html" -o index.html
           ls -l index.html
           head -c 120 index.html; echo
 
@@ -24,5 +24,5 @@ jobs:
           git config user.email "loomy-bot@users.noreply.github.com"
           git add index.html
           if git diff --quiet --cached; then echo "内容无变化，无需提交"; exit 0; fi
-          git commit -m "feat: App 化交互（底部页签栏 / 上一题下一题 / 答题卡 / 滑动翻题 / 触感动效 / 返回键可用）"
+          git commit -m "feat: 清爽版（日期大字顶栏 / 实心白卡片 / 悬浮胶囊底栏 / 实时时间）"
           git push
