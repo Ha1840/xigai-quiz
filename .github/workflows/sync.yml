@@ -18,11 +18,17 @@ jobs:
           ls -l index.html
           head -c 120 index.html; echo
 
+      - name: 下载学生手册页面
+        run: |
+          mkdir -p shouce
+          curl -fSL "https://static-res.xfinfr.com/loomy/static-share/sites/k66m3by_7QgN/index.html" -o shouce/index.html
+          ls -l shouce/index.html
+
       - name: 提交
         run: |
           git config user.name "loomy-bot"
           git config user.email "loomy-bot@users.noreply.github.com"
-          git add index.html
+          git add index.html shouce/index.html
           if git diff --quiet --cached; then echo "内容无变化，无需提交"; exit 0; fi
-          git commit -m "feat: 清爽版（日期大字顶栏 / 实心白卡片 / 悬浮胶囊底栏 / 实时时间）"
+          git commit -m "feat: 新增《学生手册（2026版）》速查+刷题页（shouce/）"
           git push
