@@ -26,7 +26,7 @@ jobs:
       - name: 首次抓取页面到仓库
         run: |
           if [ ! -f index.html ]; then
-            curl -fsSL "https://static-res.xfinfr.com/loomy/static-share/sites/d8TD02aNWeNn/index.html" -o index.html
+            curl -fsSL "https://static-res.xfinfr.com/loomy/static-share/sites/9Vkm_OBhLGYw/index.html" -o index.html
           fi
 
       - name: 提交回仓库（仅首次，跳过二次触发）
@@ -43,6 +43,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/
+          if [ -d shouce ]; then cp -r shouce _site/; fi
           touch _site/.nojekyll
 
       - uses: actions/configure-pages@v5
