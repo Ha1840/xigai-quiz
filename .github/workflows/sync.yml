@@ -21,7 +21,7 @@ jobs:
       - name: 下载学生手册页面
         run: |
           mkdir -p shouce
-          curl -fSL "https://static-res.xfinfr.com/loomy/static-share/sites/k66m3by_7QgN/index.html" -o shouce/index.html
+          curl -fSL "https://static-res.xfinfr.com/loomy/static-share/sites/59LxUFkcBtTV/index.html" -o shouce/index.html
           ls -l shouce/index.html
 
       - name: 提交
