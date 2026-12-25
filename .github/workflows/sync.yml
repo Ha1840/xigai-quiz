@@ -14,7 +14,7 @@ jobs:
 
       - name: 下载最新页面
         run: |
-          curl -fSL "https://static-res.xfinfr.com/loomy/static-share/sites/_cewh6DsBA-L/index.html" -o index.html
+          curl -fSL "https://static-res.xfinfr.com/loomy/static-share/sites/0Vf026ZQjFe0/index.html" -o index.html
           ls -l index.html
           head -c 120 index.html; echo
 
@@ -30,5 +30,5 @@ jobs:
           git config user.email "loomy-bot@users.noreply.github.com"
           git add index.html shouce/index.html
           if git diff --quiet --cached; then echo "内容无变化，无需提交"; exit 0; fi
-          git commit -m "fix: 修好打印（新窗口打印页）＋ 主观题可打字作答"
+          git commit -m "feat: 顶栏加考试倒计时（2027-01-04）＋ 底部改柔光玻璃面板"
           git push
