@@ -636,6 +636,20 @@ html[data-theme="dark"] .cdbar.cd-today{background:linear-gradient(135deg,#5566e
 @media (max-width:520px){
   .cdbar{padding:8px 10px;border-radius:15px}
 }
+/* 360 宽的小屏手机：倒计时收一点字号，保证「天 + 时:分:秒」还是同一行 */
+@media (max-width:380px){
+  .cdbar{font-size:calc(11.5px * var(--fs));gap:5px}
+  .cd-tag{font-size:calc(10px * var(--fs));padding:3px 9px}
+  .cd-num b{font-size:calc(18px * var(--fs))}
+  .cd-clock{font-size:calc(12.5px * var(--fs))}
+}
+/* 320~350 的超窄屏：日期/时钟收一点字号，日期不被挤掉 */
+@media (max-width:350px){
+  .hd-date{font-size:calc(19px * var(--fs))}
+  .hd-clock{font-size:calc(12px * var(--fs))}
+  .clk-lbl{font-size:calc(10.5px * var(--fs))}
+  .cd-tag{display:none}   /* 超窄屏放下「考试倒计时」小标签，只留倒计时正文，保证一行放下 */
+}
 
 /* ========== 打印背诵清单 ========== */
 #printArea{display:none}
@@ -2499,7 +2513,7 @@ if(!storageOK){
   const bar = document.createElement("div");
   bar.className = "storbar";
   bar.id = "storbar";
-  bar.innerHTML = `<div class="sb-txt"><b>预览框里存不住记录</b>，刷新就清零<br><span class="sb-sub">新窗口打开可长期保存 · 徽章点 × 可关</span></div><button class="sb-open" id="sbOpen">新窗口打开</button><button class="sb-x" id="sbClose" aria-label="关闭提示">×</button>`;
+  bar.innerHTML = `<div class="sb-txt"><b>预览框里存不住记录</b>，刷新就清零<br><span class="sb-sub">点「新窗口打开」可长期保存 · 点 × 可关</span></div><button class="sb-open" id="sbOpen">新窗口打开</button><button class="sb-x" id="sbClose" aria-label="关闭提示">×</button>`;
   document.querySelector("header .wrap").appendChild(bar);
   $("#sbOpen").addEventListener("click", () => {
     let w = null;
