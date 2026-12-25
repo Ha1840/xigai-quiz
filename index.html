@@ -464,19 +464,23 @@ footer{max-width:880px;margin:22px auto 0;padding:0 16px;font-size:calc(11.5px *
   .qcard{padding-bottom:8px}
   .qcard .qnav{display:none}
   .qfoot{
-    display:flex;align-items:center;gap:10px;
+    display:flex;align-items:center;gap:9px;
     position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:70;
-    padding:8px 8px 8px 16px;
-    background:var(--glass);
-    -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
-    border:1px solid rgba(255,255,255,.85);
-    border-radius:28px;
-    box-shadow:0 14px 36px rgba(20,28,70,.18),0 2px 8px rgba(20,28,70,.06),0 1px 0 rgba(255,255,255,.65) inset;
+    padding:7px;
+    background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.62));
+    -webkit-backdrop-filter:saturate(180%) blur(26px);backdrop-filter:saturate(180%) blur(26px);
+    border:1px solid rgba(255,255,255,.95);
+    border-radius:34px;
+    box-shadow:0 18px 40px rgba(25,35,90,.18),0 4px 12px rgba(25,35,90,.08),0 1px 0 rgba(255,255,255,1) inset,0 -1px 0 rgba(255,255,255,.4) inset;
   }
   .kbdhint{display:none}
   .qfoot .kbd{display:inline;font-size:calc(12.5px * var(--fs));color:var(--ink-3);font-variant-numeric:tabular-nums}
-  .qfoot .btn{flex:1;padding:12px;border-radius:20px}
-  .qfoot .btn[disabled]{background:#eceff7;color:#a7b0c6;box-shadow:none}
+  .qfoot .btn{flex:1;padding:12px;border-radius:26px;border:1px solid rgba(255,255,255,.35);
+    background:linear-gradient(180deg,#7180ff 0%,#4b5cf0 55%,#4353e2 100%);
+    box-shadow:0 10px 22px rgba(75,92,240,.34),0 2px 4px rgba(75,92,240,.20),0 1px 0 rgba(255,255,255,.45) inset}
+  .qfoot .btn.ghost{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(240,243,252,.86));color:var(--ink-2);
+    border-color:rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(150,160,190,.16),0 5px 12px rgba(40,55,120,.10),0 1px 0 #fff inset}
+  .qfoot .btn[disabled]{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(236,240,250,.45));color:#a7b0c6;border-color:rgba(255,255,255,.6);box-shadow:none}
   body.hasqfoot{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 }
 @media (max-width:520px) and (prefers-reduced-motion:reduce){
@@ -529,8 +533,8 @@ html[data-theme="dark"] .tabs button.on{background:#242b3e;color:#cdd4ff;box-sha
 html[data-theme="dark"] .tbtn{background:transparent;border-color:transparent}
 html[data-theme="dark"] .tbtn:hover{background:rgba(255,255,255,.08)}
 html[data-theme="dark"] .hd-stat{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
-html[data-theme="dark"] .tabbar{background:var(--glass);border-color:rgba(255,255,255,.10);box-shadow:0 14px 36px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.05) inset}
-html[data-theme="dark"] .tabbar button.on{background:rgba(120,134,255,.22)}
+html[data-theme="dark"] .tabbar{background:linear-gradient(180deg,rgba(62,72,108,.78),rgba(26,31,48,.72));border-color:rgba(255,255,255,.16);box-shadow:0 18px 40px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.08) inset,0 -1px 0 rgba(255,255,255,.03) inset}
+html[data-theme="dark"] .tabbar button.on{color:#d6dcff;background:linear-gradient(180deg,rgba(120,134,255,.44),rgba(88,102,220,.30));border-color:rgba(255,255,255,.20);box-shadow:0 0 0 1px rgba(140,155,255,.30),0 8px 18px rgba(0,0,0,.40),0 1px 0 rgba(255,255,255,.14) inset}
 html[data-theme="dark"] #results .card{background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.25),0 6px 20px rgba(0,0,0,.22)}
 html[data-theme="dark"] #results .card:hover{box-shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.35)}
 html[data-theme="dark"] .b-ch{background:rgba(120,140,200,.16);color:#b3c0dd}
@@ -591,8 +595,39 @@ html[data-theme="dark"] .storbar .sb-sub{color:#c3a473}
 html[data-theme="dark"] .storbar .sb-x{color:#d7b877}
 html[data-theme="dark"] footer{color:#64708a}
 @media (max-width:520px){
-  html[data-theme="dark"] .qfoot{background:var(--glass);border-color:rgba(255,255,255,.10);box-shadow:0 14px 36px rgba(0,0,0,.5)}
-  html[data-theme="dark"] .qfoot .btn[disabled]{background:rgba(255,255,255,.07);color:#5d6883}
+  html[data-theme="dark"] .qfoot{background:linear-gradient(180deg,rgba(56,66,98,.78),rgba(22,27,42,.72));border-color:rgba(255,255,255,.14);box-shadow:0 18px 40px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.08) inset}
+  html[data-theme="dark"] .qfoot .btn.ghost{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.05));border-color:rgba(255,255,255,.14);color:#cfd6ee;box-shadow:0 1px 0 rgba(255,255,255,.08) inset}
+  html[data-theme="dark"] .qfoot .btn[disabled]{background:rgba(255,255,255,.07);color:#5d6883;border-color:rgba(255,255,255,.08)}
+}
+
+/* ========== 考试倒计时（顶栏下，柔光玻璃条） ========== */
+.cdbar{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;row-gap:4px;
+  margin-top:10px;padding:9px 13px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(238,242,255,.74));
+  border:1px solid rgba(255,255,255,.96);
+  box-shadow:0 8px 22px rgba(45,60,130,.10),0 1px 0 rgba(255,255,255,1) inset;
+  font-size:calc(12.5px * var(--fs));line-height:1.3;color:var(--ink-2);
+  -webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px);
+}
+.cd-tag{flex:0 0 auto;display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;color:#fff;font-weight:700;font-size:calc(11px * var(--fs));letter-spacing:.3px;
+  background:linear-gradient(180deg,#6b7aff,#4b5cf0);
+  box-shadow:0 3px 9px rgba(75,92,240,.30),0 1px 0 rgba(255,255,255,.40) inset;}
+.cd-lbl{flex:0 1 auto;min-width:0}
+.cd-lbl b{color:var(--ink);font-weight:700}
+.cd-num{display:inline-flex;align-items:baseline;gap:2px;color:var(--brand);font-weight:800}
+.cd-num b{font-size:calc(21px * var(--fs));line-height:1;font-variant-numeric:tabular-nums}
+.cd-num i{font-style:normal;font-size:calc(12px * var(--fs));font-weight:700}
+.cd-clock{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);font-size:calc(14px * var(--fs));letter-spacing:.2px}
+.cdbar.cd-today{background:linear-gradient(135deg,#5a69f5,#4b5cf0);border-color:rgba(255,255,255,.35);color:#fff;font-weight:700;
+  box-shadow:0 10px 24px rgba(75,92,240,.32),0 1px 0 rgba(255,255,255,.4) inset}
+html[data-theme="dark"] .cdbar{background:linear-gradient(135deg,rgba(44,52,80,.78),rgba(24,28,44,.66));border-color:rgba(255,255,255,.12);
+  box-shadow:0 8px 24px rgba(0,0,0,.36),0 1px 0 rgba(255,255,255,.07) inset}
+html[data-theme="dark"] .cdbar.cd-today{background:linear-gradient(135deg,#5566e8,#4252dd);color:#fff}
+.cd-tag.cd-tag-w{background:rgba(255,255,255,.22);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.35) inset}
+.cd-today-txt{color:#fff}
+@media (max-width:520px){
+  .cdbar{padding:8px 10px;border-radius:15px}
 }
 
 /* ========== 打印背诵清单 ========== */
@@ -673,25 +708,30 @@ html[data-theme="dark"] .csb{background:rgba(255,255,255,.05)}
   body{padding-bottom:calc(106px + env(safe-area-inset-bottom))}
   body.hasqfoot{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
   .tabbar{
-    display:flex;align-items:center;gap:2px;
+    display:flex;align-items:center;gap:4px;
     position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:70;
     padding:6px;
-    background:var(--glass);
-    -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
-    border:1px solid rgba(255,255,255,.85);
-    border-radius:30px;
-    box-shadow:0 14px 36px rgba(20,28,70,.16),0 2px 8px rgba(20,28,70,.06),0 1px 0 rgba(255,255,255,.65) inset;
+    background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.60));
+    -webkit-backdrop-filter:saturate(180%) blur(26px);backdrop-filter:saturate(180%) blur(26px);
+    border:1px solid rgba(255,255,255,.95);
+    border-radius:34px;
+    box-shadow:0 18px 40px rgba(25,35,90,.18),0 4px 12px rgba(25,35,90,.08),0 1px 0 rgba(255,255,255,1) inset,0 -1px 0 rgba(255,255,255,.4) inset;
   }
   .tabbar button{
-    flex:1;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;
-    min-height:50px;padding:6px 4px;border-radius:24px;
+    position:relative;flex:1;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;
+    min-height:52px;padding:6px 4px;border-radius:26px;border:1px solid transparent;background:transparent;
     font-size:13px;font-weight:700;color:var(--ink-2);line-height:1.2;
-    transition:background .18s,color .16s,transform .12s;
+    transition:background .2s,color .16s,transform .12s,box-shadow .2s,border-color .2s;
   }
   .tabbar button:active{transform:scale(.95)}
   .tabbar button .tsvg{display:grid;place-items:center;width:20px;height:20px;border-radius:0;background:none}
   .tabbar button svg{width:19px;height:19px;display:block}
-  .tabbar button.on{color:var(--brand);background:var(--brand-soft)}
+  .tabbar button.on{
+    color:var(--brand);
+    background:linear-gradient(180deg,#ffffff 0%,rgba(250,251,255,.96) 46%,rgba(235,240,255,.92) 100%);
+    border-color:rgba(255,255,255,.98);
+    box-shadow:0 0 0 1.5px rgba(152,166,244,.24),0 8px 18px rgba(40,55,130,.14),0 2px 5px rgba(40,55,130,.08),0 1px 0 rgba(255,255,255,1) inset,0 -3px 8px rgba(150,165,240,.22) inset;
+  }
   .tabbar button.on .tsvg{background:none}
   body.hasqfoot .tabbar{display:none}
   body.hasqfoot footer{display:none}
@@ -744,6 +784,12 @@ html[data-theme="dark"] .csb{background:rgba(255,255,255,.05)}
         <button data-view="quiz">刷题</button>
         <button data-view="books">我的本子</button>
       </nav>
+    </div>
+    <div class="cdbar" id="cdBar" role="timer" aria-label="距离考试还有">
+      <span class="cd-tag">考试倒计时</span>
+      <span class="cd-lbl">距 <b>2027年1月4日</b> 考试还有</span>
+      <span class="cd-num"><b id="cdDays">--</b><i>天</i></span>
+      <span class="cd-clock" id="cdClock">--:--:--</span>
     </div>
   </div>
 </header>
@@ -2387,6 +2433,41 @@ $("#hdSub").textContent = `${DATA.title} · 共 ${ITEMS.length} 题`;
       dEl.textContent = (now.getMonth() + 1) + "月" + now.getDate() + "日 " + W[now.getDay()];
     }
     tEl.textContent = p2(now.getHours()) + ":" + p2(now.getMinutes()) + ":" + p2(now.getSeconds());
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+/* 考试倒计时：2027 年 1 月 4 日考试（每秒走字；到考试那天自动换成祝福） */
+(function(){
+  const bar = document.getElementById("cdBar");
+  if(!bar) return;
+  const EXAM = new Date(2027, 0, 4, 0, 0, 0);   // 2027-01-04 00:00（本机时间）
+  const daysEl = document.getElementById("cdDays");
+  const clkEl = document.getElementById("cdClock");
+  const p2 = n => (n < 10 ? "0" : "") + n;
+  let state = "";
+  function tick(){
+    const now = new Date();
+    if(now.getTime() >= EXAM.getTime()){
+      const today = now.getFullYear() === 2027 && now.getMonth() === 0 && now.getDate() === 4;
+      const st = today ? "today" : "done";
+      if(st !== state){
+        state = st;
+        bar.classList.toggle("cd-today", today);
+        bar.innerHTML = today
+          ? `<span class="cd-tag cd-tag-w">考试日</span><b class="cd-today-txt">今天就是 1 月 4 日考试日，加油！</b>`
+          : `<span class="cd-tag cd-tag-w">已结束</span><span class="cd-lbl">2027 年 1 月 4 日的考试已经结束，辛苦啦</span>`;
+      }
+      return;
+    }
+    state = "counting";
+    const diff = EXAM.getTime() - now.getTime();
+    const d = Math.floor(diff / 86400000);
+    const hh = Math.floor(diff / 3600000) % 24;
+    const mm = Math.floor(diff / 60000) % 60;
+    const ss = Math.floor(diff / 1000) % 60;
+    if(daysEl) daysEl.textContent = d;
+    if(clkEl) clkEl.textContent = p2(hh) + ":" + p2(mm) + ":" + p2(ss);
   }
   tick();
   setInterval(tick, 1000);
