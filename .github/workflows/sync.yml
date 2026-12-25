@@ -14,7 +14,7 @@ jobs:
 
       - name: 下载最新页面
         run: |
-          curl -fSL "https://static-res.xfinfr.com/loomy/static-share/sites/9Vkm_OBhLGYw/index.html" -o index.html
+          curl -fSL "https://static-res.xfinfr.com/loomy/static-share/sites/XUu1GqxE2ddJ/index.html" -o index.html
           ls -l index.html
           head -c 120 index.html; echo
 
@@ -30,5 +30,5 @@ jobs:
           git config user.email "loomy-bot@users.noreply.github.com"
           git add index.html shouce/index.html
           if git diff --quiet --cached; then echo "内容无变化，无需提交"; exit 0; fi
-          git commit -m "feat: 新增《学生手册（2026版）》速查+刷题页（shouce/）"
+          git commit -m "fix: 修复手机端多选题提交/简答看答案按钮被隐藏；修正第100题题干"
           git push
