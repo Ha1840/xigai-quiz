@@ -21,7 +21,7 @@ jobs:
       - name: 下载学生手册页面
         run: |
           mkdir -p shouce
-          curl -fSL "https://static-res.xfinfr.com/loomy/static-share/sites/59LxUFkcBtTV/index.html" -o shouce/index.html
+          curl -fSL "https://static-res.xfinfr.com/loomy/static-share/sites/AXanY-ZEYZCB/index.html" -o shouce/index.html
           ls -l shouce/index.html
 
       - name: 提交
@@ -30,5 +30,5 @@ jobs:
           git config user.email "loomy-bot@users.noreply.github.com"
           git add index.html shouce/index.html
           if git diff --quiet --cached; then echo "内容无变化，无需提交"; exit 0; fi
-          git commit -m "feat: 小屏适配（360 倒计时一行 / 320 日期不挤角）＋ 提示文案"
+          git commit -m "feat: 学生手册 v2（日期时钟 / 倒计时 / 玻璃底栏 / 打印清单 / 搜题 / 备份）"
           git push
