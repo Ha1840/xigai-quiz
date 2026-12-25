@@ -322,6 +322,26 @@ details.material .mbody{font-size:calc(13.5px * var(--fs));color:var(--ink-2);li
 .selftest button.yes{background:var(--ok-soft);border-color:#9fd8bd;color:var(--ok)}
 .selftest button.no{background:#fffaf0;border-color:#f3d8ae;color:var(--warn)}
 
+/* 主观题（简答/论述/材料）：先自己打字写答案，再看参考答案对照 */
+.notebox{margin-top:12px}
+.nb-lbl{display:block;font-size:calc(12px * var(--fs));font-weight:700;color:var(--ink-3);margin-bottom:5px}
+.nb-input{
+  display:block;width:100%;min-height:96px;max-height:260px;resize:vertical;box-sizing:border-box;
+  padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+  font-family:inherit;font-size:calc(16px * var(--fs));line-height:1.6;outline:none;
+}
+.nb-input::placeholder{color:var(--ink-3);opacity:.85}
+.nb-input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(75,92,240,.14)}
+html[data-theme="dark"] .nb-input{background:rgba(255,255,255,.05)}
+.mynote{
+  margin-top:10px;padding:10px 12px;border-radius:12px;border:1px dashed var(--line);background:rgba(255,255,255,.62);
+  font-size:calc(14px * var(--fs));line-height:1.75;color:var(--ink);white-space:pre-wrap;word-break:break-word;
+}
+html[data-theme="dark"] .mynote{background:rgba(255,255,255,.04)}
+.mynote .lbl{display:block;font-size:calc(11.5px * var(--fs));color:var(--ink-3);font-weight:700;letter-spacing:.5px;margin-bottom:4px}
+/* 手机上调出键盘写字时，先把底部悬浮的上一题/下一题条收起来，别挡住正在打的字 */
+@media (max-width:520px){ body.typing .qfoot{display:none} }
+
 .answerbox{
   margin-top:12px;padding:13px;border-radius:13px;background:rgba(247,249,253,.9);border:1px dashed #d5dbec;
   font-size:calc(14px * var(--fs));line-height:1.85;color:var(--ink);white-space:pre-wrap;word-break:break-word;
@@ -809,7 +829,7 @@ html[data-theme="dark"] .csb{background:rgba(255,255,255,.05)}
   <div class="modal wide">
     <div class="ico">🖨️</div>
     <h3>打印背诵清单</h3>
-    <p>选好范围后点「生成并打印」；手机上会弹出系统打印 / 存为 PDF。</p>
+    <p>选好范围后点「生成并打印」：会打开干净的打印版式，并自动弹出系统打印 / 存为 PDF。</p>
     <div class="sheetbody">
       <div class="field">
         <label>题源</label>
@@ -928,7 +948,8 @@ function saveSession(){
     if(!s || s.i >= s.pool.length){ localStorage.removeItem(SKEY); return; }
     localStorage.setItem(SKEY, JSON.stringify({
       ids: s.pool.map(x => x.id), i: s.i, answers: s.answers,
-      right: s.right, wrongIds: s.wrongIds, revealed: s.revealed || {}, t: Date.now()
+      right: s.right, wrongIds: s.wrongIds, revealed: s.revealed || {},
+      notes: s.notes || {}, t: Date.now()
     }));
   }catch(e){}
 }
@@ -944,7 +965,7 @@ function loadSession(){
     if(!pool.length) return null;
     const i = Math.min(o.i || 0, pool.length);
     if(i >= pool.length) return null;
-    return {pool, i, answers: o.answers || {}, right: o.right || 0, wrongIds: o.wrongIds || [], revealed: o.revealed || {}, resumed: true};
+    return {pool, i, answers: o.answers || {}, right: o.right || 0, wrongIds: o.wrongIds || [], revealed: o.revealed || {}, notes: o.notes || {}, resumed: true};
   }catch(e){ return null; }
 }
 const inBook = id => store.bookmarks.includes(id);
@@ -1487,7 +1508,7 @@ function renderQuiz(){
 }
 
 function makeSession(pool){
-  return {pool, i:0, answers:{}, right:0, wrongIds:[], revealed:{}};
+  return {pool, i:0, answers:{}, right:0, wrongIds:[], revealed:{}, notes:{}};
 }
 
 function renderSession(){
@@ -1513,7 +1534,7 @@ function renderSession(){
       ${metaHTML(it).replace("</div>", `<span class="sp"></span><span class="qacts"><button class="btn ghost sm" data-copy="${it.id}" title="复制题干（不含答案）" style="padding:6px 11px">复制题干</button><button class="btn ghost sm" data-book2="${it.id}" style="padding:6px 11px">${inBook(it.id)?"★ 已在刷题本":"☆ 加入刷题本"}</button></span></div>`)}
       ${materialHTML(it, true)}
       <p class="stem">${esc(it.stem)}</p>
-      ${bodyHTML(it, st, !!(s.revealed && s.revealed[it.id]))}
+      ${bodyHTML(it, st, !!(s.revealed && s.revealed[it.id]), ((s.notes || {})[it.id] || ""))}
       <div id="feedback"></div>
       <div class="actions qnav">
         <button class="btn ghost" id="prev" ${prevDisabled ? "disabled" : ""}>← 上一题</button>
@@ -1533,7 +1554,7 @@ function renderSession(){
   bindSwipe($("#qcard"));
 }
 
-function bodyHTML(it, st, revealed){
+function bodyHTML(it, st, revealed, note){
   if(it.type === "single" || it.type === "multi"){
     const answered = !!st;
     return `<ul class="opts" id="opts">${it.options.map(o => {
@@ -1554,10 +1575,13 @@ function bodyHTML(it, st, revealed){
       return `<button class="${cls}" disabled>${v === "√" ? "√ 正确" : "× 错误"}</button>`;
     }).join("")}</div>`;
   }
-  // 主观题
-  return it.answer && !revealed
-    ? `<div class="actions" style="margin-top:12px"><button class="btn soft" id="reveal">先想一想，再显示答案</button></div>`
-    : "";
+  // 主观题：先给一块能打字的输入框（用手机输入法写自己的答案），再点「显示答案」对照
+  return `<div class="notebox">
+      <label class="nb-lbl" for="noteBox">我的答案（选填，可以直接打字）</label>
+      <textarea id="noteBox" class="nb-input" rows="4" placeholder="在这里写下你的答案或思路，写完再点「显示答案」对照…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="enter">${esc(note || "")}</textarea>
+    </div>` + (it.answer && !revealed
+    ? `<div class="actions" style="margin-top:10px"><button class="btn soft" id="reveal">先想一想，再显示答案</button></div>`
+    : "");
 }
 
 function bindSessionEvents(it){
@@ -1586,6 +1610,19 @@ function bindSessionEvents(it){
     const b = e.target.closest("[data-v]"); if(!b) return;
     answerJudge(it, b.dataset.v);
   });
+  const nb = $("#noteBox");
+  if(nb){
+    const grow = () => { nb.style.height = "auto"; nb.style.height = Math.min(Math.max(nb.scrollHeight, 96), 260) + "px"; };
+    nb.addEventListener("input", () => {
+      s.notes = s.notes || {};
+      s.notes[it.id] = nb.value;
+      saveSession();
+      grow();
+    });
+    nb.addEventListener("focus", () => document.body.classList.add("typing"));
+    nb.addEventListener("blur", () => document.body.classList.remove("typing"));
+    grow();
+  }
   const rv = $("#reveal");
   if(rv) rv.addEventListener("click", () => revealSubjective(it));
   const nx = $("#next");
@@ -1665,6 +1702,20 @@ function revealSubjective(it){
   s.revealed[it.id] = true;
   saveSession();
   rerenderCurrent(true);
+  // 手机上答案一出来，把「记住了 / 没记住」滚进屏幕，省得还要自己往下翻
+  const fb = $("#feedback");
+  if(fb){
+    const st = fb.querySelector(".selftest");
+    if(st){
+      const rr = st.getBoundingClientRect();
+      const foot = document.querySelector(".qfoot");
+      const footTop = (foot && getComputedStyle(foot).display !== "none") ? foot.getBoundingClientRect().top : window.innerHeight;
+      if(rr.bottom > footTop - 10 || rr.top < 0){
+        const h = fb.getBoundingClientRect().height;
+        try{ fb.scrollIntoView({block: h < footTop * 0.85 ? "center" : "start", behavior: "auto"}); }catch(e){}
+      }
+    }
+  }
 }
 
 function markSelf(it, remembered){
@@ -1704,7 +1755,9 @@ function paintFeedback(it, st){
         ${it.explain ? `<div class="explain">${esc(it.explain)}</div>` : ""}
       </div>`;
     } else {
-      fb.innerHTML = `${it.material ? "" : ""}
+      const ss = S.session;
+      const myNote = ((ss && ss.notes && ss.notes[it.id]) || "").trim();
+      fb.innerHTML = `${myNote ? `<div class="mynote"><span class="lbl">你写的</span>${esc(myNote)}</div>` : ""}
         <div class="answerbox"><span class="lbl">参考答案</span>${esc(it.answer)}</div>
         <div class="selftest">
           <button class="yes" id="selfYes">记住了 ✓</button>
@@ -1738,12 +1791,14 @@ function prevQuestion(){
 /* 手机上左右滑动翻题：左滑下一题、右滑上一题 */
 function bindSwipe(card){
   if(!card) return;
-  let sx = 0, sy = 0, st = 0;
+  let sx = 0, sy = 0, st = 0, skip = false;
   card.addEventListener("touchstart", e => {
-    if(e.touches.length !== 1) return;
+    skip = !!(e.target && e.target.closest && e.target.closest("textarea, input"));
+    if(skip || e.touches.length !== 1) return;
     sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
   }, {passive: true});
   card.addEventListener("touchend", e => {
+    if(skip){ skip = false; return; }
     if(e.changedTouches.length !== 1) return;
     if(Date.now() - st > 700) return;
     if(document.querySelector(".mask.show")) return;
@@ -2082,16 +2137,118 @@ function buildPrintHTML(){
   });
   return html;
 }
+/* 把 @media print 里的排版规则收集出来，给新窗口的打印页复用（同一份样式，不另抄） */
+function printSheetCSS(){
+  let css = "";
+  try{
+    for(const sheet of document.styleSheets){
+      let rules; try{ rules = sheet.cssRules; }catch(e){ continue; }
+      if(!rules) continue;
+      for(const r of rules){
+        if(r.media && r.media.mediaText === "print"){
+          for(const ir of r.cssRules || []) css += ir.cssText + String.fromCharCode(10);
+        }
+      }
+    }
+  }catch(e){}
+  return css;
+}
+const PRINT_SHEET_CSS = `
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#eef0f6;color:#111;font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%}
+.prt-bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));background:#fff;border-bottom:1px solid #dde1ee;box-shadow:0 2px 10px rgba(30,40,90,.08)}
+.prt-go{appearance:none;border:0;border-radius:11px;padding:11px 18px;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(180deg,#5a69f5,#4b5cf0);box-shadow:0 5px 14px rgba(75,92,240,.30);cursor:pointer}
+.prt-copy{appearance:none;border:1.5px solid #d8dcec;border-radius:11px;padding:10px 14px;font-size:14px;font-weight:700;color:#333b55;background:#fff;cursor:pointer}
+.prt-tip{flex:1 1 180px;min-width:0;font-size:12.5px;line-height:1.45;color:#6b7390}
+.prt-page{max-width:820px;margin:12px auto 44px;background:#fff;border-radius:12px;box-shadow:0 6px 22px rgba(30,40,90,.10);padding:18px 16px}
+@media (max-width:560px){.prt-page{margin:8px auto 44px;padding:14px 12px;border-radius:10px}}
+#printArea{display:block;color:#111}
+@media print{
+  .prt-bar{display:none !important}
+  .prt-page{max-width:none;margin:0 !important;padding:0 !important;border-radius:0 !important;box-shadow:none !important}
+}
+`;
+/* 新窗口打印页：自带打印按钮 + 自动弹系统打印；空白页里没有别的东西，打出来就是清单本身 */
+function buildPrintDoc(){
+  const d = new Date();
+  const ds = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  return `<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(DATA.title)} · 背诵清单 ${ds}</title>
+<style>${PRINT_SHEET_CSS}
+@media print{
+${printSheetCSS()}
+}
+</style>
+</head>
+<body>
+<div class="prt-bar">
+  <button class="prt-go" id="prtGo">🖨 打印 / 存为 PDF</button>
+  <button class="prt-copy" id="prtCopy">复制全文</button>
+  <span class="prt-tip" id="prtTip">没弹出打印框？点左边「🖨 打印 / 存为 PDF」。还不行就点「复制全文」，粘贴到备忘录 / WPS 里打印。</span>
+</div>
+<div class="prt-page"><div id="printArea">${buildPrintHTML()}</div></div>
+<script>
+(function(){
+  function go(){ try{ window.print(); }catch(e){} }
+  var b = document.getElementById("prtGo");
+  if(b) b.addEventListener("click", go);
+  window.addEventListener("load", function(){ setTimeout(go, 300); });
+  var c = document.getElementById("prtCopy");
+  if(c) c.addEventListener("click", function(){
+    var txt = document.getElementById("printArea").innerText || "";
+    var tip = document.getElementById("prtTip");
+    function say(ok){ if(tip) tip.textContent = ok ? "已复制全文 ✓ 粘贴到备忘录 / WPS 里就能打印" : "复制失败：长按正文全选 → 复制"; }
+    function fb(){
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.top = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = false; try{ ok = document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta); say(ok);
+    }
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ say(true); }, fb);
+      else fb();
+    }catch(e){ fb(); }
+  });
+})();
+<\/script>
+</body></html>`;
+}
 function doPrint(){
   if(!prPool().length){ uiToast("这个范围里没有题目"); return; }
+  const inFrame = (() => { try{ return window.self !== window.top; }catch(e){ return true; } })();
+  closeMask("#prmask");
+  if(inFrame){
+    // 分享页 / 预览框是 sandbox iframe，浏览器会直接无视 window.print()：改在新窗口（不受 sandbox 限制）打
+    let w = null, url = "";
+    try{
+      url = URL.createObjectURL(new Blob([buildPrintDoc()], {type: "text/html;charset=utf-8"}));
+      w = window.open(url, "_blank");
+    }catch(e){ w = null; }
+    if(w){
+      setTimeout(() => { try{ URL.revokeObjectURL(url); }catch(e){} }, 60000);
+      return;
+    }
+    if(url){ try{ URL.revokeObjectURL(url); }catch(e){} }
+    uiToast("浏览器拦了新窗口：点页面顶部「新窗口打开」后再打印", 3600);
+    return;
+  }
   let pa = document.getElementById("printArea");
   if(!pa){ pa = document.createElement("div"); pa.id = "printArea"; document.body.appendChild(pa); }
   pa.innerHTML = buildPrintHTML();
-  closeMask("#prmask");
   setTimeout(() => {
     document.body.classList.add("show-print");
-    try{ window.print(); }
-    catch(e){ document.body.classList.remove("show-print"); uiToast("当前环境不支持打印，请在浏览器里打开再试", 2600); }
+    try{
+      if(typeof window.print !== "function") throw new Error("no print");
+      window.print();
+    }catch(e){
+      document.body.classList.remove("show-print");
+      uiToast("这个浏览器不支持打印，请换系统浏览器打开再试", 3200);
+    }
   }, 60);
 }
 window.addEventListener("beforeprint", () => {
