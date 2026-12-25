@@ -333,6 +333,13 @@ details.material .mbody{font-size:calc(13.5px * var(--fs));color:var(--ink-2);li
 .nb-input::placeholder{color:var(--ink-3);opacity:.85}
 .nb-input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(75,92,240,.14)}
 html[data-theme="dark"] .nb-input{background:rgba(255,255,255,.05)}
+.nb-input.locked{background:rgba(247,249,253,.9);resize:none;min-height:64px;color:var(--ink-2);cursor:default}
+.nb-input.locked:focus{border-color:var(--line);box-shadow:none}
+html[data-theme="dark"] .nb-input.locked{background:rgba(255,255,255,.04)}
+.subj-actions{align-items:center}
+.subj-actions #submitSubj{flex:0 0 auto;min-width:150px}
+.subj-actions #reveal{flex:0 0 auto}
+@media (max-width:520px){ .subj-actions #submitSubj{flex:1 1 auto;min-width:0} }
 .mynote{
   margin-top:10px;padding:10px 12px;border-radius:12px;border:1px dashed var(--line);background:rgba(255,255,255,.62);
   font-size:calc(14px * var(--fs));line-height:1.75;color:var(--ink);white-space:pre-wrap;word-break:break-word;
@@ -1621,12 +1628,16 @@ function bodyHTML(it, st, revealed, note){
       return `<button class="${cls}" disabled>${v === "√" ? "√ 正确" : "× 错误"}</button>`;
     }).join("")}</div>`;
   }
-  // 主观题：先给一块能打字的输入框（用手机输入法写自己的答案），再点「显示答案」对照
-  return `<div class="notebox">
-      <label class="nb-lbl" for="noteBox">我的答案（选填，可以直接打字）</label>
-      <textarea id="noteBox" class="nb-input" rows="4" placeholder="在这里写下你的答案或思路，写完再点「显示答案」对照…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="enter">${esc(note || "")}</textarea>
-    </div>` + (it.answer && !revealed
-    ? `<div class="actions" style="margin-top:10px"><button class="btn soft" id="reveal">先想一想，再显示答案</button></div>`
+  // 主观题：先打字写自己的答案 → 点「提交我的答案」→ 再显示参考答案对照
+  const locked = !!revealed || !!st;
+  const hasNote = !!(note || "").trim();
+  // 已提交但没写字：只读框就不显示了（下面会有一句“这题你没写”的提示）
+  const box = (locked && !hasNote) ? "" : `<div class="notebox">
+      <label class="nb-lbl" for="noteBox">${locked ? "我提交的答案" : "我的答案（可以直接打字）"}</label>
+      <textarea id="noteBox" class="nb-input${locked ? " locked" : ""}" rows="4"${locked ? " readonly" : ""} placeholder="在这里写下你的答案或思路（用输入法打字），写完点「提交我的答案」…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="enter">${esc(note || "")}</textarea>
+    </div>`;
+  return box + (it.answer && !locked
+    ? `<div class="actions subj-actions" style="margin-top:10px"><button class="btn" id="submitSubj">提交我的答案</button><button class="btn ghost sm" id="reveal">不写了，直接看答案</button></div>`
     : "");
 }
 
@@ -1669,6 +1680,17 @@ function bindSessionEvents(it){
     nb.addEventListener("blur", () => document.body.classList.remove("typing"));
     grow();
   }
+  const sbj = $("#submitSubj");
+  if(sbj) sbj.addEventListener("click", () => {
+    const nbv = $("#noteBox");
+    if(nbv){
+      s.notes = s.notes || {};
+      s.notes[it.id] = nbv.value;
+      try{ nbv.blur(); }catch(e){}
+    }
+    document.body.classList.remove("typing");
+    revealSubjective(it);
+  });
   const rv = $("#reveal");
   if(rv) rv.addEventListener("click", () => revealSubjective(it));
   const nx = $("#next");
@@ -1803,7 +1825,7 @@ function paintFeedback(it, st){
     } else {
       const ss = S.session;
       const myNote = ((ss && ss.notes && ss.notes[it.id]) || "").trim();
-      fb.innerHTML = `${myNote ? `<div class="mynote"><span class="lbl">你写的</span>${esc(myNote)}</div>` : ""}
+      fb.innerHTML = `${(!myNote ? `<div class="hint" style="margin-top:10px">这题你没写，直接看参考答案吧～</div>` : "")}
         <div class="answerbox"><span class="lbl">参考答案</span>${esc(it.answer)}</div>
         <div class="selftest">
           <button class="yes" id="selfYes">记住了 ✓</button>
